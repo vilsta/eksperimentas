@@ -177,6 +177,14 @@ addColumn('participant_sessions', 'participant_id', 'TEXT');
 addColumn('participant_sessions', 'next_session_id', 'TEXT');
 // Subjektyvūs vertinimai, pateikti eksperimento pabaigoje (JSON pagal nustatymų raktus).
 addColumn('participant_sessions', 'ratings_json', 'TEXT');
+// Mygtukas „Pasiduodu“: dalyvis nutraukė užduotis ir perėjo prie vertinimų.
+// Iki tol pateikti atsakymai lieka lentelėje answers; čia – klausimas, kuriame pasiduota,
+// jame praleistas laikas ir (jei buvo pažymėtas) nepateiktas atsakymas.
+addColumn('participant_sessions', 'gave_up', 'INTEGER NOT NULL DEFAULT 0');
+addColumn('participant_sessions', 'gave_up_at', 'TEXT');
+addColumn('participant_sessions', 'gave_up_question_id', 'TEXT');
+addColumn('participant_sessions', 'gave_up_elapsed_seconds', 'REAL');
+addColumn('participant_sessions', 'gave_up_answer_json', 'TEXT');
 
 function tx(fn) {
   db.exec('BEGIN');
