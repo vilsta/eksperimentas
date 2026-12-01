@@ -177,6 +177,14 @@ addColumn('participant_sessions', 'participant_id', 'TEXT');
 addColumn('participant_sessions', 'next_session_id', 'TEXT');
 // Subjektyvūs vertinimai, pateikti eksperimento pabaigoje (JSON pagal nustatymų raktus).
 addColumn('participant_sessions', 'ratings_json', 'TEXT');
+// Mygtukas „Pasiduodu“: dalyvis nutraukė užduotis ir perėjo prie vertinimų.
+// Iki tol pateikti atsakymai lieka lentelėje answers; čia – klausimas, kuriame pasiduota,
+// jame praleistas laikas ir (jei buvo pažymėtas) nepateiktas atsakymas.
+addColumn('participant_sessions', 'gave_up', 'INTEGER NOT NULL DEFAULT 0');
+addColumn('participant_sessions', 'gave_up_at', 'TEXT');
+addColumn('participant_sessions', 'gave_up_question_id', 'TEXT');
+addColumn('participant_sessions', 'gave_up_elapsed_seconds', 'REAL');
+addColumn('participant_sessions', 'gave_up_answer_json', 'TEXT');
 
 function tx(fn) {
   db.exec('BEGIN');
@@ -189,6 +197,31 @@ export function parseJSON(value, fallback = []) {
 }
 
 export const adminSetup = { envEmail: '', envPasswordLength: 0 };
+
+// Tyrimo hipotezės: [kodas, H0, H1, priklausomas kintamasis, nepriklausomas kintamasis].
+// Rekomendacijos pildomos tyrėjo portale (skiltis „Hipotezės“).
+const HYPOTHESES = [
+  ['H1','Diagramos tipas nedaro įtakos darbo našumui laiko eigos užduotyse.','Diagramos tipas daro įtaką darbo našumui laiko eigos užduotyse.','Atsakymo teisingumas, atlikimo laikas','Diagramos tipas (laiko eiga)'],
+  ['H2a','Diagramos tipas nedaro įtakos atsakymo tikslumui kategorijų palyginimo užduotyse.','Diagramos tipas daro įtaką atsakymo tikslumui kategorijų palyginimo užduotyse.','Atsakymo teisingumas','Diagramos tipas (kategorijos)'],
+  ['H2b','Diagramos tipas nedaro įtakos atlikimo laikui kategorijų palyginimo užduotyse.','Diagramos tipas daro įtaką atlikimo laikui kategorijų palyginimo užduotyse.','Atlikimo laikas','Diagramos tipas (kategorijos)'],
+  ['H3','Diagramos tipas nedaro įtakos suprantamumui proporcijų vertinimo užduotyse.','Diagramos tipas daro įtaką suprantamumui proporcijų vertinimo užduotyse.','Atsakymo paklaida','Diagramos tipas (proporcijos)'],
+  ['H4','Sklaidos diagrama, lyginant su stulpeline ar linine, nedidina suprantamumo ryšio nustatymo užduotyse.','Sklaidos diagrama didina suprantamumą ryšio tarp dviejų kintamųjų nustatymo užduotyse.','Atsakymo teisingumas','Diagramos tipas (ryšys)'],
+  ['H5a','Pateikimo būdas nedaro įtakos subjektyviam aiškumo vertinimui.','Pateikimo būdas daro įtaką subjektyviam aiškumo vertinimui.','Subjektyvus aiškumas','Pateikimo būdas'],
+  ['H5b','Pateikimo būdas nedaro įtakos estetiniam pasitenkinimui.','Pateikimo būdas daro įtaką estetiniam pasitenkinimui.','Vizualinis pasitenkinimas','Pateikimo būdas'],
+  ['H6','Naudotojo patirties lygis nemoderuoja ryšio tarp diagramos tipo ir darbo našumo.','Naudotojo patirties lygis moderuoja ryšį tarp diagramos tipo ir darbo našumo.','Atsakymo teisingumas, atlikimo laikas','Diagramos tipas × Patirtis'],
+  ['H7a','Kompiuteriu ir mobiliuoju įrenginiu dirbančių dalyvių atsakymo teisingumas nesiskiria.','Kompiuteriu ir mobiliuoju įrenginiu dirbančių dalyvių atsakymo teisingumas skiriasi.','Atsakymo teisingumas','Įrenginio tipas'],
+  ['H7b','Kompiuteriu ir mobiliuoju įrenginiu dirbančių dalyvių atlikimo laikas nesiskiria.','Kompiuteriu ir mobiliuoju įrenginiu dirbančių dalyvių atlikimo laikas skiriasi.','Atlikimo laikas','Įrenginio tipas'],
+  ['H7c','Kompiuteriu ir mobiliuoju įrenginiu dirbančių dalyvių subjektyvūs vertinimai nesiskiria.','Kompiuteriu ir mobiliuoju įrenginiu dirbančių dalyvių subjektyvūs vertinimai skiriasi.','Subjektyvūs vertinimai','Įrenginio tipas'],
+  ['H8a','Skirtingų amžiaus grupių dalyvių atsakymo teisingumas nesiskiria.','Skirtingų amžiaus grupių dalyvių atsakymo teisingumas skiriasi.','Atsakymo teisingumas','Amžiaus grupė'],
+  ['H8b','Skirtingų amžiaus grupių dalyvių atlikimo laikas nesiskiria.','Skirtingų amžiaus grupių dalyvių atlikimo laikas skiriasi.','Atlikimo laikas','Amžiaus grupė'],
+  ['H8c','Skirtingų amžiaus grupių dalyvių subjektyvūs vertinimai nesiskiria.','Skirtingų amžiaus grupių dalyvių subjektyvūs vertinimai skiriasi.','Subjektyvūs vertinimai','Amžiaus grupė'],
+  ['H9a','Moterų ir vyrų atsakymo teisingumas nesiskiria.','Moterų ir vyrų atsakymo teisingumas skiriasi.','Atsakymo teisingumas','Lytis'],
+  ['H9b','Moterų ir vyrų atlikimo laikas nesiskiria.','Moterų ir vyrų atlikimo laikas skiriasi.','Atlikimo laikas','Lytis'],
+  ['H9c','Moterų ir vyrų subjektyvūs vertinimai nesiskiria.','Moterų ir vyrų subjektyvūs vertinimai skiriasi.','Subjektyvūs vertinimai','Lytis'],
+  ['H10a','Skirtingų išsilavinimo / darbo sričių dalyvių atsakymo teisingumas nesiskiria.','Skirtingų išsilavinimo / darbo sričių dalyvių atsakymo teisingumas skiriasi.','Atsakymo teisingumas','Išsilavinimo / darbo sritis'],
+  ['H10b','Skirtingų išsilavinimo / darbo sričių dalyvių atlikimo laikas nesiskiria.','Skirtingų išsilavinimo / darbo sričių dalyvių atlikimo laikas skiriasi.','Atlikimo laikas','Išsilavinimo / darbo sritis'],
+  ['H10c','Skirtingų išsilavinimo / darbo sričių dalyvių subjektyvūs vertinimai nesiskiria.','Skirtingų išsilavinimo / darbo sričių dalyvių subjektyvūs vertinimai skiriasi.','Subjektyvūs vertinimai','Išsilavinimo / darbo sritis']
+];
 
 function seed() {
   // ADMIN_EMAIL ir ADMIN_PASSWORD taikomi kiekvieno paleidimo metu: jei nustatyti,
@@ -213,22 +246,8 @@ function seed() {
 
   const hc = db.prepare('SELECT COUNT(*) AS c FROM hypotheses').get().c;
   if (!hc) {
-    const hypotheses = [
-      ['H1','Diagramos tipas nedaro įtakos darbo našumui laiko eigos užduotyse.','Diagramos tipas daro įtaką darbo našumui laiko eigos užduotyse.','Atsakymo teisingumas, atlikimo laikas','Diagramos tipas (laiko eiga)','Laiko eigos užduotims rekomenduoti linijinę diagramą, jei patvirtinamas tikslumo ir greičio pranašumas.'],
-      ['H2a','Diagramos tipas nedaro įtakos atsakymo tikslumui kategorijų palyginimo užduotyse.','Diagramos tipas daro įtaką atsakymo tikslumui kategorijų palyginimo užduotyse.','Atsakymo teisingumas','Diagramos tipas (kategorijos)','Rekomendacija formuluojama pagal tikslumo skirtumą tarp lyginamų tipų.'],
-      ['H2b','Diagramos tipas nedaro įtakos atlikimo laikui kategorijų palyginimo užduotyse.','Diagramos tipas daro įtaką atlikimo laikui kategorijų palyginimo užduotyse.','Atlikimo laikas','Diagramos tipas (kategorijos)','Jei tikslumas panašus, greitesnį tipą rekomenduoti greitam palyginimui.'],
-      ['H3','Diagramos tipas nedaro įtakos suprantamumui proporcijų vertinimo užduotyse.','Diagramos tipas daro įtaką suprantamumui proporcijų vertinimo užduotyse.','Atsakymo paklaida','Diagramos tipas (proporcijos)','Proporcijų užduotims rekomenduoti tipą, kuris mažina atsakymo paklaidą.'],
-      ['H4','Sklaidos diagrama, lyginant su kitais tipais, nedidina suprantamumo ryšio nustatymo užduotyse.','Sklaidos diagrama didina suprantamumą ryšio tarp dviejų kintamųjų nustatymo užduotyse.','Atsakymo teisingumas','Diagramos tipas (ryšys)','Ryšio ir išskirčių nustatymui rekomenduoti sklaidos diagramą.'],
-      ['H5a','Pateikimo būdas nedaro įtakos subjektyviam aiškumo vertinimui.','Pateikimo būdas daro įtaką subjektyviam aiškumo vertinimui.','Subjektyvus aiškumas','Pateikimo būdas','Aiškumo rekomendacija priklauso nuo reikšmių žymų, mastelio ir spalvinio pateikimo.'],
-      ['H5b','Pateikimo būdas nedaro įtakos estetiniam pasitenkinimui.','Pateikimo būdas daro įtaką estetiniam pasitenkinimui.','Vizualinis pasitenkinimas','Pateikimo būdas','Estetikos gairė formuluojama tik jei subjektyvus skirtumas nuoseklus ir praktiškai reikšmingas.'],
-      ['H6','Naudotojo patirties lygis nemoderuoja ryšio tarp diagramos tipo ir darbo našumo.','Naudotojo patirties lygis moderuoja ryšį tarp diagramos tipo ir darbo našumo.','Teisingumas, laikas','Diagramos tipas × patirtis','Jei moderavimas reikšmingas, rekomendacijas atskirti pagal patirties grupes.'],
-      ['H7a','Kompiuteriu ir mobiliuoju įrenginiu dirbančių dalyvių atsakymo teisingumas nesiskiria.','Kompiuteriu ir mobiliuoju įrenginiu dirbančių dalyvių atsakymo teisingumas skiriasi.','Atsakymo teisingumas','Įrenginio tipas','Vertinti, ar diagramos tipą reikia adaptuoti mobiliajam ekranui.'],
-      ['H7b','Kompiuteriu ir mobiliuoju įrenginiu dirbančių dalyvių atlikimo laikas nesiskiria.','Kompiuteriu ir mobiliuoju įrenginiu dirbančių dalyvių atlikimo laikas skiriasi.','Atlikimo laikas','Įrenginio tipas','Mobiliajame įrenginyje prioritetą teikti greičiau interpretuojamiems sprendimams.'],
-      ['H7c','Kompiuteriu ir mobiliuoju įrenginiu dirbančių dalyvių subjektyvūs vertinimai nesiskiria.','Kompiuteriu ir mobiliuoju įrenginiu dirbančių dalyvių subjektyvūs vertinimai skiriasi.','Subjektyvūs vertinimai','Įrenginio tipas','Jei vertinimai skiriasi, pateikimo rekomendacijose nurodyti įrenginio kontekstą.']
-    ];
-    const ins = db.prepare('INSERT INTO hypotheses(code,h0,h1,dependent_variable,independent_variable,recommendation) VALUES(?,?,?,?,?,?)');
-    const ver = db.prepare('INSERT INTO recommendation_versions(hypothesis_code,recommendation,version) VALUES(?,?,1)');
-    tx(() => hypotheses.forEach(h => { ins.run(...h); ver.run(h[0], h[5]); }));
+    const ins = db.prepare("INSERT INTO hypotheses(code,h0,h1,dependent_variable,independent_variable,recommendation) VALUES(?,?,?,?,?,'')");
+    tx(() => HYPOTHESES.forEach(h => ins.run(...h)));
   }
 
   const qc = db.prepare('SELECT COUNT(*) AS c FROM questions').get().c;
@@ -270,6 +289,32 @@ function seed() {
 }
 
 seed();
+
+// Hipotezių sinchronizavimas jau veikiančioje DB.
+// 1) Trūkstamos hipotezės (pvz., H8a–H10c) pridedamos ir susiejamos su dabartiniais eksperimentais E1–E4.
+// 2) Vieną kartą (migracija „hypotheses_2026_12“): H0, H1 ir kintamieji atnaujinami pagal HYPOTHESES,
+//    o anksčiau įrašytos rekomendacijos išvalomos (versijų istorija lieka). Vėlesni tyrėjo pakeitimai neperrašomi.
+db.exec('CREATE TABLE IF NOT EXISTS migrations (name TEXT PRIMARY KEY, applied_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)');
+function syncHypotheses() {
+  const exists = db.prepare('SELECT 1 FROM hypotheses WHERE code=?');
+  const missing = HYPOTHESES.filter(h => !exists.get(h[0]));
+  const ins = db.prepare("INSERT INTO hypotheses(code,h0,h1,dependent_variable,independent_variable,recommendation) VALUES(?,?,?,?,?,'')");
+  const link = db.prepare('INSERT OR IGNORE INTO experiment_hypotheses(experiment_id,hypothesis_code) VALUES(?,?)');
+  const experimentIds = db.prepare("SELECT id FROM experiments WHERE code IN ('E1','E2','E3','E4')").all().map(e => e.id);
+  const migration = 'hypotheses_2026_12';
+  const applied = !!db.prepare('SELECT 1 FROM migrations WHERE name=?').get(migration);
+  if (!missing.length && applied) return;
+  const upd = db.prepare("UPDATE hypotheses SET h0=?,h1=?,dependent_variable=?,independent_variable=?,recommendation='',updated_at=CURRENT_TIMESTAMP WHERE code=?");
+  tx(() => {
+    missing.forEach(h => { ins.run(...h); experimentIds.forEach(id => link.run(id, h[0])); });
+    if (!applied) {
+      db.exec("UPDATE hypotheses SET recommendation=''");
+      HYPOTHESES.forEach(([code, h0, h1, dep, ind]) => upd.run(h0, h1, dep, ind, code));
+      db.prepare('INSERT INTO migrations(name) VALUES(?)').run(migration);
+    }
+  });
+}
+syncHypotheses();
 
 // Eksperimentų rinkiniai iš seed/eksperimentai.json. Importuojama tik tai, ko DB dar nėra
 // (klausimai – pagal ID, eksperimentai – pagal kodą), todėl tyrėjo pakeitimai neperrašomi.
@@ -321,7 +366,7 @@ importSeedExperiments();
 
 export function questionToObject(row, includeCorrect = true) {
   const options = db.prepare('SELECT option_text,option_text_en,is_correct FROM question_options WHERE question_id=? ORDER BY position,id').all(row.id);
-  const hyps = db.prepare('SELECT hypothesis_code FROM question_hypotheses WHERE question_id=? ORDER BY hypothesis_code').all(row.id).map(x=>x.hypothesis_code);
+  const hyps = db.prepare('SELECT hypothesis_code FROM question_hypotheses WHERE question_id=? ORDER BY CAST(substr(hypothesis_code,2) AS INTEGER),hypothesis_code').all(row.id).map(x=>x.hypothesis_code);
   const obj = {
     id: row.id,
     hyp: hyps.join('/'),
@@ -352,7 +397,7 @@ export function questionToObject(row, includeCorrect = true) {
 
 export function getExperimentObject(row) {
   const questions = db.prepare('SELECT question_id FROM experiment_questions WHERE experiment_id=? ORDER BY position').all(row.id).map(x=>x.question_id);
-  const hyps = db.prepare('SELECT hypothesis_code FROM experiment_hypotheses WHERE experiment_id=? ORDER BY hypothesis_code').all(row.id).map(x=>x.hypothesis_code);
+  const hyps = db.prepare('SELECT hypothesis_code FROM experiment_hypotheses WHERE experiment_id=? ORDER BY CAST(substr(hypothesis_code,2) AS INTEGER),hypothesis_code').all(row.id).map(x=>x.hypothesis_code);
   return { id: row.id, code: row.code || '', title: row.title, desc: row.description, status: row.status, order: row.order_mode, questions, hyps };
 }
 

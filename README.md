@@ -90,7 +90,13 @@ Kiekvienas dalyvis priskiriamas vienam aktyviam eksperimentui ir A arba B grupei
 
 ## Subjektyvūs vertinimai
 
-Dalyvis atsako į visus eksperimento klausimus, o tada vieną kartą įvertina matytas diagramas ir užduotis (skalė 1–5, visi klausimai privalomi). Vertinimo klausimus (tekstą LT/EN, skalės galų paaiškinimus, trumpą pavadinimą analizei) galima keisti, pridėti ir šalinti tyrėjo portalo skiltyje **„Nustatymai → Subjektyvūs vertinimai“**. Vertinimai saugomi sesijos lauke `ratings_json`, CSV eksporte – stulpeliuose `rating_<raktas>`. Rezultatų analizėje teisingumas ir laikas tikrinami kiekvienam atsakymui, o vertinimai – kiekvienam dalyviui. Ankstesnių sesijų (kai vertinta po kiekvienos užduoties) vertinimu laikomas dalyvio vidurkis.
+Dalyvis atsako į visus eksperimento klausimus, o tada vieną kartą įvertina matytas diagramas ir užduotis (skalė 1–5; prie kiekvieno klausimo galima pažymėti „Negaliu atsakyti“ – tada vertinimas nebūtinas ir išsaugomas kaip `null`). Vertinimo klausimus (tekstą LT/EN, skalės galų paaiškinimus, trumpą pavadinimą analizei) galima keisti, pridėti ir šalinti tyrėjo portalo skiltyje **„Nustatymai → Subjektyvūs vertinimai“**. Vertinimai saugomi sesijos lauke `ratings_json`, CSV eksporte – stulpeliuose `rating_<raktas>`. Rezultatų analizėje teisingumas ir laikas tikrinami kiekvienam atsakymui, o vertinimai – kiekvienam dalyviui. Ankstesnių sesijų (kai vertinta po kiekvienos užduoties) vertinimu laikomas dalyvio vidurkis. CSV stulpelis `rating_<raktas>_cannot_answer` = 1 reiškia, kad dalyvis pažymėjo „Negaliu atsakyti“; analizėje toks vertinimas praleidžiamas, bet kiti dalyvio rodikliai įtraukiami.
+
+## Mygtukas „Pasiduodu“
+
+Užduočių lange šalia „Toliau“ yra mygtukas „Pasiduodu“ (jo tekstas ir užvedus pelę rodomas paaiškinimas redaguojami skiltyje **„Nustatymai → Pasidavimas“**). Jį paspaudus iki tol pateikti atsakymai lieka išsaugoti, sesijoje pažymima `gave_up = 1`, klausimas, kuriame pasiduota (`gave_up_question_id`), jame praleistas laikas ir pažymėtas, bet nepateiktas atsakymas, o dalyvis pereina prie vertinimų. CSV eksporte tam skirti stulpeliai `questions_total`, `questions_answered`, `gave_up`, `gave_up_question_id`, `gave_up_elapsed_seconds`, `gave_up_answer` (pasidavusio dalyvio sesija eksportuojama net jei jis neatsakė nė į vieną klausimą). Statistinėje analizėje pasidavusių dalyvių sesijos neįtraukiamos, nes jose atsakyta ne į visus klausimus.
+
+Užduočių lango mastelis kompiuteryje nustatomas CSS kintamuoju `--task-zoom` faile `public/index.html` (dabar 0.82).
 
 ## Keli eksperimentai vienam dalyviui
 

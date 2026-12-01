@@ -98,7 +98,8 @@ function sessionRatings(s, answers) {
   return legacy;
 }
 
-// Įtraukiamos tik užbaigtos sesijos, kuriose atsakyta į visus klausimus ir užpildytas vertinimas.
+// Įtraukiamos tik užbaigtos sesijos, kuriose atsakyta į visus klausimus ir užpildytas vertinimas
+// (pasidavusių dalyvių sesijos, kuriose atsakyta ne į visus klausimus, neįtraukiamos).
 function participantsFor(experimentId, settings, chars) {
   const sessions = db.prepare("SELECT * FROM participant_sessions WHERE experiment_id=? AND group_label IN ('A','B') ORDER BY started_at").all(experimentId);
   const answers = db.prepare('SELECT a.* FROM answers a JOIN participant_sessions s ON s.id=a.session_id WHERE s.experiment_id=?').all(experimentId);
@@ -112,7 +113,8 @@ function participantsFor(experimentId, settings, chars) {
     const list = bySession.get(s.id) || [], expected = parseJSON(s.question_order_json, []);
     const ratings = sessionRatings(s, list);
     const done = s.status === 'Užbaigta' && expected.length > 0 && expected.every(id => list.some(a => a.question_id === id))
-      && ratingKeys.every(k => ratings[k] >= 1 && ratings[k] <= 5);
+      // null – dalyvis pažymėjo „Negaliu atsakyti“: sesija įtraukiama, tik šis vertinimas praleidžiamas.
+      && ratingKeys.every(k => ratings[k] === null || (ratings[k] >= 1 && ratings[k] <= 5));
     if (!done) { incomplete++; continue; }
     const times = list.map(a => Math.max(Number(a.elapsed_seconds) || 0, 0.05));
     const byLevel = Object.fromEntries(LEVELS.map(l => [l, 0]));
