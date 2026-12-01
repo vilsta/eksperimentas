@@ -128,7 +128,7 @@ async function api(req,res,pathname){
   }
   if(pathname==='/api/admin/questions'&&method==='POST'){
     requireAdmin(req);const q=await bodyJson(req);const id=text(q.id),questionText=text(q.text),format=text(q.format),options=arr(q.options),correct=arr(q.correct),hyps=arr(q.hyps?.length?q.hyps:(q.hyp?String(q.hyp).split('/'):[]));
-    if(!id||!questionText||!format)throw httpError(400,'Trūksta privalomų klausimo laukų.');
+    if(!id||!questionText||!format||!text(q.task)||!levelOf(q)||!hyps.length||!q.image)throw httpError(400,'Trūksta privalomų klausimo laukų.');
     if(format!=='Skaitinis atsakymas'&&options.length<2)throw httpError(400,'Reikia bent dviejų atsakymo variantų.');
     if(!correct.length)throw httpError(400,'Pažymėkite teisingą atsakymą.');
     if(format==='Vienas pasirinkimas'&&correct.length!==1)throw httpError(400,'Vienam pasirinkimui turi būti vienas teisingas atsakymas.');
@@ -140,7 +140,7 @@ async function api(req,res,pathname){
   }
   if((params=match(pathname,'/api/admin/questions/:id'))&&method==='PUT'){
     requireAdmin(req);const q=await bodyJson(req),id=params.id,format=text(q.format),options=arr(q.options),correct=arr(q.correct),hyps=arr(q.hyps?.length?q.hyps:(q.hyp?String(q.hyp).split('/'):[]));
-    if(!text(q.text)||!format||!correct.length)throw httpError(400,'Trūksta privalomų laukų.');
+    if(!text(q.text)||!format||!correct.length||!text(q.task)||!levelOf(q)||!hyps.length||!q.image)throw httpError(400,'Trūksta privalomų laukų.');
     db.prepare('UPDATE questions SET task_type=?,variant_a=?,variant_b=?,text=?,answer_format=?,status=?,chart_type=?,image_data=?,variant=?,tolerance=?,source=?,text_en=?,image_en=?,level=?,updated_at=CURRENT_TIMESTAMP WHERE id=?').run(text(q.task),text(q.a),text(q.b),text(q.text),format,text(q.status)||'Aktyvus',text(q.chart)||'bar',String(q.image||''),variantOf(q),toleranceOf(q),text(q.source),text(q.textEn),String(q.imageEn||''),levelOf(q),id);
     replaceQuestionRelations(id,format==='Skaitinis atsakymas'?correct:options,correct,hyps,arr(q.optionsEn));
     return json(res,200,questionToObject(db.prepare('SELECT * FROM questions WHERE id=?').get(id),true));
@@ -169,13 +169,13 @@ async function api(req,res,pathname){
     requireAdmin(req);return json(res,200,db.prepare('SELECT * FROM experiments ORDER BY id DESC').all().map(getExperimentObject));
   }
   if(pathname==='/api/admin/experiments'&&method==='POST'){
-    requireAdmin(req);const x=await bodyJson(req);if(!text(x.title))throw httpError(400,'Nurodykite eksperimento pavadinimą.');const r=db.prepare('INSERT INTO experiments(title,description,status,order_mode) VALUES(?,?,?,?)').run(text(x.title),text(x.desc),text(x.status)||'Juodraštis',text(x.order)||'Atsitiktinė');const id=Number(r.lastInsertRowid);replaceExperimentRelations(id,arr(x.questions),arr(x.hyps));return json(res,201,getExperimentObject(db.prepare('SELECT * FROM experiments WHERE id=?').get(id)));
+    requireAdmin(req);const x=await bodyJson(req);if(!text(x.title)||!text(x.desc)||!arr(x.questions).length||!arr(x.hyps).length)throw httpError(400,'Užpildykite privalomus eksperimento laukus (pavadinimas, aprašas, klausimai, hipotezės).');const r=db.prepare('INSERT INTO experiments(title,description,status,order_mode) VALUES(?,?,?,?)').run(text(x.title),text(x.desc),text(x.status)||'Juodraštis',text(x.order)||'Atsitiktinė');const id=Number(r.lastInsertRowid);replaceExperimentRelations(id,arr(x.questions),arr(x.hyps));return json(res,201,getExperimentObject(db.prepare('SELECT * FROM experiments WHERE id=?').get(id)));
   }
   if((params=match(pathname,'/api/admin/experiments/:id/status'))&&method==='PATCH'){
     requireAdmin(req);const b=await bodyJson(req),id=Number(params.id),status=text(b.status);db.prepare('UPDATE experiments SET status=?,updated_at=CURRENT_TIMESTAMP WHERE id=?').run(status,id);return json(res,200,{ok:true});
   }
   if((params=match(pathname,'/api/admin/experiments/:id'))&&method==='PUT'){
-    requireAdmin(req);const x=await bodyJson(req),id=Number(params.id);if(!text(x.title))throw httpError(400,'Nurodykite eksperimento pavadinimą.');db.prepare('UPDATE experiments SET title=?,description=?,status=?,order_mode=?,updated_at=CURRENT_TIMESTAMP WHERE id=?').run(text(x.title),text(x.desc),text(x.status)||'Juodraštis',text(x.order)||'Atsitiktinė',id);replaceExperimentRelations(id,arr(x.questions),arr(x.hyps));return json(res,200,getExperimentObject(db.prepare('SELECT * FROM experiments WHERE id=?').get(id)));
+    requireAdmin(req);const x=await bodyJson(req),id=Number(params.id);if(!text(x.title)||!text(x.desc)||!arr(x.questions).length||!arr(x.hyps).length)throw httpError(400,'Užpildykite privalomus eksperimento laukus (pavadinimas, aprašas, klausimai, hipotezės).');db.prepare('UPDATE experiments SET title=?,description=?,status=?,order_mode=?,updated_at=CURRENT_TIMESTAMP WHERE id=?').run(text(x.title),text(x.desc),text(x.status)||'Juodraštis',text(x.order)||'Atsitiktinė',id);replaceExperimentRelations(id,arr(x.questions),arr(x.hyps));return json(res,200,getExperimentObject(db.prepare('SELECT * FROM experiments WHERE id=?').get(id)));
   }
 
   if(pathname==='/api/admin/sessions'&&method==='GET'){
