@@ -154,10 +154,8 @@ const DEFAULT_PROFILE_QUESTIONS = [
     options: [opt('Iki 18 m.', 'Under 18'), opt('18–24 m.', '18–24'), opt('25–34 m.', '25–34'), opt('35–44 m.', '35–44'), opt('45–54 m.', '45–54'), opt('55–64 m.', '55–64'), opt('65 m. ir daugiau', '65 or older')] },
   { key: 'field', type: 'select', role: 'field', title: { lt: 'Išsilavinimo arba darbo sritis', en: 'Field of education or work' },
     options: [opt('Informacinės technologijos', 'Information technology'), opt('Duomenų analitika / statistika', 'Data analytics / statistics'), opt('Inžinerija / technologijos', 'Engineering / technology'), opt('Ekonomika / verslas / finansai', 'Economics / business / finance'), opt('Vadyba / administravimas', 'Management / administration'), opt('Socialiniai mokslai', 'Social sciences'), opt('Humanitariniai mokslai / menai', 'Humanities / arts'), opt('Gamtos mokslai / medicina', 'Natural sciences / medicine'), opt('Švietimas', 'Education'), opt('Kita', 'Other')] },
-  { key: 'vizFrequency', type: 'scale', role: '', title: { lt: 'Kaip dažnai dirbate su duomenų vizualizacijomis?', en: 'How often do you work with data visualizations?' },
-    options: SCALE_OPTIONS, scaleMin: { lt: 'Niekada', en: 'Never' }, scaleMax: { lt: 'Labai dažnai', en: 'Very often' } },
-  { key: 'analysisExperience', type: 'scale', role: 'experience', title: { lt: 'Duomenų analizės patirtis', en: 'Data analysis experience' },
-    options: SCALE_OPTIONS, scaleMin: { lt: 'Neturiu patirties', en: 'No experience' }, scaleMax: { lt: 'Labai didelė patirtis', en: 'Very extensive experience' } }
+  { key: 'vizFrequency', type: 'select', role: 'experience', title: { lt: 'Kaip dažnai dirbate su įvairiais grafikais ir statistinėmis diagramomis?', en: 'How often do you work with various graphs and statistical charts?' },
+    options: [opt('Kasdien arba kelis kartus per savaitę', 'Daily or several times a week'), opt('Kelis kartus per mėnesį', 'Several times a month'), opt('Kartą per mėnesį arba rečiau', 'Once a month or less')] }
 ];
 
 // Subjektyvūs vertinimai (skalė 1–5), užduodami vieną kartą eksperimento pabaigoje.
