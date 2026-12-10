@@ -211,7 +211,7 @@
     <section id="finish-screen" class="hidden">
       <div class="card finish-card">
         <div class="finish-icon">✓</div>
-        <h1 data-t="finishTitle"></h1>
+        <h1 id="finish-title" data-t="finishTitle"></h1>
         <div id="finish-body"></div>
         <div class="another-box hidden" id="another-box">
           <strong data-t="anotherQuestion"></strong>
@@ -242,6 +242,7 @@
     let index = 0;
     let taskStartedAt = 0;
     let session = null;
+    let gaveUp = false; // ar dalyvis šioje sesijoje paspaudė „Pasiduodu“
 
     const screens = ['language-screen','intro-screen','profile-screen','task-screen','ratings-screen','finish-screen'];
     // Eksperimento metu (užduotys ir vertinimai) tyrimo pavadinimas nerodomas.
@@ -310,6 +311,7 @@
           body: JSON.stringify({ device: detectDevice(), language: lang, profile })
         });
         session = { id:data.sessionId };
+        gaveUp = false;
         questions = data.questions || [];
         if (!questions.length) throw new Error(t('noQuestions'));
         index = 0;
@@ -375,6 +377,7 @@
           method:'POST',
           body: JSON.stringify({ questionId:q?.id, answer:q ? getAnswer(q) : '', elapsedSeconds:Math.round(Date.now()-taskStartedAt)/1000 })
         });
+        gaveUp = true;
         showRatings();
       } catch (e) {
         toast(e.message || t('saveFailed'));
@@ -438,7 +441,10 @@
 
     async function completeExperiment(ratings){
       const result = await api(`/api/public/sessions/${encodeURIComponent(session.id)}/complete`, { method:'POST', body: JSON.stringify({ ratings }) });
-      document.getElementById('another-box').classList.toggle('hidden', !result.anotherAvailable);
+      // Pasidavus: atsisveikinimo lange rodoma padėka ir „Jūsų atsakymai išsaugoti“, kitas eksperimentas nesiūlomas.
+      document.getElementById('another-box').classList.toggle('hidden', gaveUp || !result.anotherAvailable);
+      document.getElementById('finish-title').textContent = t(gaveUp ? 'giveUpThanksTitle' : 'finishTitle');
+      document.getElementById('finish-body').innerHTML = paragraphs(t(gaveUp ? 'giveUpThanksBody' : 'finishBody'));
       showScreen('finish-screen');
     }
 
@@ -449,6 +455,7 @@
       try {
         const data = await api(`/api/public/sessions/${encodeURIComponent(session.id)}/next`, { method:'POST' });
         session = { id:data.sessionId };
+        gaveUp = false;
         questions = data.questions || [];
         if (!questions.length) throw new Error(t('noQuestions'));
         index = 0;
