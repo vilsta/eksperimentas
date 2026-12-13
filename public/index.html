@@ -384,6 +384,9 @@
       // Progreso juosta kaip užduotyse, visada pilna (pvz., 11 / 11).
       document.getElementById('ratings-stepcount').textContent = `${questions.length} / ${questions.length}`;
       document.getElementById('rating-grid').innerHTML = ratingHtml();
+      // Kiekvieno eksperimento vertinimai pradedami tušti (naršyklė neturi atkurti ankstesnių pasirinkimų).
+      document.querySelectorAll('#rating-grid input').forEach(x => { x.checked = false; });
+      document.querySelectorAll('#rating-grid .rating-block').forEach(b => b.classList.remove('is-cannot'));
       document.querySelectorAll('#rating-grid .cannot-answer input').forEach(cb => cb.addEventListener('change', () => {
         const block = cb.closest('.rating-block');
         block.classList.toggle('is-cannot', cb.checked);
@@ -442,10 +445,10 @@
     // Kiekvienam klausimui – papildomas variantas „Negaliu atsakyti“ (saugomas kaip CANNOT_ANSWER).
     const CANNOT_ANSWER = 'Negaliu atsakyti';
     function answerHtml(q){
-      const cannot = type => `<label class="answer-option cannot-option"><input type="${type}" name="task-answer" id="task-cannot" value="${CANNOT_ANSWER}"><span>${escapeHtml(t('cannotAnswerTask'))}</span></label>`;
+      const cannot = type => `<label class="answer-option cannot-option"><input type="${type}" name="task-answer" id="task-cannot" autocomplete="off" value="${CANNOT_ANSWER}"><span>${escapeHtml(t('cannotAnswerTask'))}</span></label>`;
       if (q.format==='Skaitinis atsakymas') return `<input class="answer-input" id="numeric-answer" type="text" inputmode="decimal" autocomplete="off" placeholder="${escapeHtml(t('numericPlaceholder'))}"><div class="answers numeric-cannot">${cannot('checkbox')}</div>`;
       const type = q.format==='Keli pasirinkimai' ? 'checkbox' : 'radio';
-      return `<div class="answers">${q.options.map(o=>`<label class="answer-option"><input type="${type}" name="task-answer" value="${escapeHtml(o.value)}"><span>${escapeHtml(o.label)}</span></label>`).join('')}${cannot(type)}</div>`;
+      return `<div class="answers">${q.options.map(o=>`<label class="answer-option"><input type="${type}" name="task-answer" autocomplete="off" value="${escapeHtml(o.value)}"><span>${escapeHtml(o.label)}</span></label>`).join('')}${cannot(type)}</div>`;
     }
 
     // „Negaliu atsakyti“ ir kiti atsakymai vienas kitą panaikina.
@@ -469,7 +472,7 @@
 
     function ratingHtml(){
       // Dešinėje – „Negaliu atsakyti“: pažymėjus vertinimas skalėje nebūtinas.
-      return settings.ratingQuestions[lang].map(rq=>`<div class="rating-block" role="radiogroup" aria-label="${escapeHtml(rq.title)}"><label>${escapeHtml(rq.title)}${REQ}</label><div class="rating-row"><div class="rating-main"><div class="rating-scale">${[1,2,3,4,5].map(v=>`<input id="rating-${rq.key}-${v}" type="radio" name="rating-${rq.key}" value="${v}"><label for="rating-${rq.key}-${v}">${v}</label>`).join('')}</div><div class="scale-caption"><span>${escapeHtml(rq.min)}</span><span>${escapeHtml(rq.max)}</span></div></div><label class="cannot-answer" for="rating-${rq.key}-na"><input type="checkbox" id="rating-${rq.key}-na"><span>${escapeHtml(t('cannotAnswer'))}</span></label></div></div>`).join('');
+      return settings.ratingQuestions[lang].map(rq=>`<div class="rating-block" role="radiogroup" aria-label="${escapeHtml(rq.title)}"><label>${escapeHtml(rq.title)}${REQ}</label><div class="rating-row"><div class="rating-main"><div class="rating-scale">${[1,2,3,4,5].map(v=>`<input id="rating-${rq.key}-${v}" type="radio" name="rating-${rq.key}" value="${v}" autocomplete="off"><label for="rating-${rq.key}-${v}">${v}</label>`).join('')}</div><div class="scale-caption"><span>${escapeHtml(rq.min)}</span><span>${escapeHtml(rq.max)}</span></div></div><label class="cannot-answer" for="rating-${rq.key}-na"><input type="checkbox" id="rating-${rq.key}-na" autocomplete="off"><span>${escapeHtml(t('cannotAnswer'))}</span></label></div></div>`).join('');
     }
 
     function chartSvg(type){
