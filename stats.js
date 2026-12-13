@@ -238,7 +238,15 @@ export function ols(X, y) {
   const df = n - p, sigma2 = rss / df;
   const se = inv.map((row, i) => Math.sqrt(Math.max(0, row[i] * sigma2)));
   const pv = beta.map((b, i) => (se[i] > 0 ? tTwoSided(b / se[i], df) : null));
-  return { beta, se, p: pv, rss, df, n, k: p };
+  // Diagnostika: prognozės, liekanos, sverto reikšmės (hat), R², modelio F.
+  const fitted = X.map(r => r.reduce((a, v, j) => a + v * beta[j], 0));
+  const resid = y.map((v, k) => v - fitted[k]);
+  const hat = X.map(r => r.reduce((a, v, i) => a + v * r.reduce((b, w, j) => b + inv[i][j] * w, 0), 0));
+  const ym = y.reduce((a, b) => a + b, 0) / n, tss = y.reduce((a, v) => a + (v - ym) ** 2, 0);
+  const r2 = tss > 0 ? 1 - rss / tss : null, adjR2 = r2 == null ? null : 1 - (1 - r2) * (n - 1) / df;
+  const modelF = p > 1 && rss > 0 ? ((tss - rss) / (p - 1)) / sigma2 : null;
+  return { beta, se, p: pv, rss, tss, df, n, k: p, mse: sigma2, rmse: Math.sqrt(sigma2), r2, adjR2,
+    modelF, modelP: modelF == null ? null : fSf(Math.max(modelF, 0), p - 1, df), fitted, resid, hat };
 }
 
 // F testas įdėtiniams modeliams (ar papildomi nariai reikšmingi).
@@ -249,4 +257,55 @@ export function nestedF(full, reduced) {
   if (!(full.rss > 0)) return { f: Infinity, df1: q, df2: full.df, p: reduced.rss > 0 ? 0 : 1 };
   const f = ((reduced.rss - full.rss) / q) / (full.rss / full.df);
   return { f, df1: q, df2: full.df, p: fSf(Math.max(f, 0), q, full.df) };
+}
+
+// Aprašomoji statistika (kaip PROC MEANS / UNIVARIATE).
+export function describe(xs) {
+  const v = xs.filter(x => x != null && Number.isFinite(x)), n = v.length;
+  if (!n) return { n: 0, mean: null, sd: null, se: null, min: null, max: null, q1: null, median: null, q3: null };
+  const sd = n > 1 ? Math.sqrt(variance(v)) : null;
+  return { n, mean: mean(v), sd, se: sd == null ? null : sd / Math.sqrt(n), min: Math.min(...v), max: Math.max(...v),
+    q1: quantile(v, 0.25), median: quantile(v, 0.5), q3: quantile(v, 0.75) };
+}
+
+// Dviejų imčių t testas (kaip PROC TTEST): Pooled, Satterthwaite ir dispersijų lygybės (Folded F) testas.
+export function tTestFull(x, y) {
+  if (x.length < 2 || y.length < 2) return null;
+  const n1 = x.length, n2 = y.length, m1 = mean(x), m2 = mean(y), v1 = variance(x), v2 = variance(y), diff = m1 - m2;
+  const dfP = n1 + n2 - 2, sp2 = ((n1 - 1) * v1 + (n2 - 1) * v2) / dfP, seP = Math.sqrt(sp2 * (1 / n1 + 1 / n2));
+  const seS = Math.sqrt(v1 / n1 + v2 / n2);
+  const dfS = seS > 0 ? seS ** 4 / ((v1 / n1) ** 2 / (n1 - 1) + (v2 / n2) ** 2 / (n2 - 1)) : dfP;
+  const tt = (se, df) => { const t = se > 0 ? diff / se : (diff === 0 ? 0 : Infinity); return { t, df, p: se > 0 ? tTwoSided(t, df) : (diff === 0 ? 1 : 0), se }; };
+  let folded = null;
+  if (v1 > 0 && v2 > 0) {
+    const big = v1 >= v2, f = big ? v1 / v2 : v2 / v1, d1 = big ? n1 - 1 : n2 - 1, d2 = big ? n2 - 1 : n1 - 1;
+    folded = { f, df1: d1, df2: d2, p: Math.min(1, 2 * fSf(f, d1, d2)) };
+  }
+  return { diff, sdPooled: Math.sqrt(sp2), pooled: tt(seP, dfP), satterthwaite: tt(seS, dfS), folded };
+}
+
+// Vienfaktorinės ANOVA lentelė (Šaltinis, DF, SS, MS, F, Pr > F) ir R².
+export function anovaTable(groups) {
+  const gs = groups.filter(g => g.length > 0), all = gs.flat(), N = all.length, k = gs.length;
+  if (k < 2 || N - k < 1) return null;
+  const grand = mean(all);
+  const ssb = gs.reduce((s, g) => s + g.length * (mean(g) - grand) ** 2, 0);
+  const ssw = gs.reduce((s, g) => s + g.reduce((a, v) => a + (v - mean(g)) ** 2, 0), 0);
+  const df1 = k - 1, df2 = N - k, msb = ssb / df1, msw = ssw / df2;
+  const f = msw > 0 ? msb / msw : (msb > 0 ? Infinity : 0);
+  return { model: { df: df1, ss: ssb, ms: msb }, error: { df: df2, ss: ssw, ms: msw }, total: { df: N - 1, ss: ssb + ssw },
+    f, p: msw > 0 ? fSf(f, df1, df2) : (msb > 0 ? 0 : 1), r2: ssb + ssw > 0 ? ssb / (ssb + ssw) : null, rmse: Math.sqrt(msw) };
+}
+
+// Standartinio normaliojo skirstinio kvantilis (Acklam aproksimacija) – Q-Q grafikams.
+export function normalQuantile(p) {
+  const a = [-39.69683028665376, 220.9460984245205, -275.9285104469687, 138.357751867269, -30.66479806614716, 2.506628277459239];
+  const b = [-54.47609879822406, 161.5858368580409, -155.6989798598866, 66.80131188771972, -13.28068155288572];
+  const c = [-0.007784894002430293, -0.3223964580411365, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783];
+  const d = [0.007784695709041462, 0.3224671290700398, 2.445134137142996, 3.754408661907416];
+  const pl = 0.02425;
+  if (p < pl) { const q = Math.sqrt(-2 * Math.log(p)); return (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+  if (p > 1 - pl) { const q = Math.sqrt(-2 * Math.log(1 - p)); return -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+  const q = p - 0.5, r = q * q;
+  return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
 }

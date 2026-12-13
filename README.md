@@ -115,7 +115,7 @@ Tyrėjo portalo skiltis „Rezultatai“ (`analysis.js`, testai – `stats.js`, 
 - **H6, H7 (eksperimente)** – regresija su sąveika grupė × patirtis / įrenginys (įdėtinių modelių F testas); reikšmingos sąveikos atveju rodomi pogrupių rezultatai.
 - **H11** – regresija: grupės skirtumas įvertinus amžių, lytį, sritį, patirtį ir įrenginį (retos reikšmės, < 3 dalyviai, sujungiamos).
 - **H6–H10 (visi eksperimentai)** – dvi grupės (lytis, įrenginys) – t-testas; daugiau grupių – ANOVA ir poriniai t-testai su Holmo pataisa.
-- Sprendimas: p < 0,05; kartu rodomas skirtumo dydis. Kai duomenų per mažai – „Per mažai duomenų“.
+- **Išvestis** – tik lentelės ir grafikai, be paaiškinimų (SAS stiliumi): aprašomoji statistika (N, vidurkis, std. nuokrypis, std. paklaida, min., maks.), t testas (Pooled ir Satterthwaite) su dispersijų lygybės testu (Folded F), dažnių lentelės su χ² / Fišerio testu, ANOVA lentelė, poriniai testai su Holmo pataisa, regresijos parametrų įverčiai ir suderinamumas (R², Root MSE, F). Grafikai: histogramos su normaliojo skirstinio kreive, stačiakampės diagramos, Q-Q grafikai, regresijos diagnostika (liekanos, RStudent, svertas, Cook D). Kai reikšmės apskaičiuoti negalima, rodomas taškas („.“).
 
 ## Talpinimas internete (Railway)
 
