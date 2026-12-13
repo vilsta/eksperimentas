@@ -364,6 +364,24 @@ function importSeedExperiments() {
 }
 importSeedExperiments();
 
+// Ryšio krypties klausimų atsakymų variantai supaprastinti į „Teigiamas / Neigiamas / Ryšio nėra“.
+// Jau esančioje DB keičiami tik tie klausimai, kurių variantai vis dar seni (tyrėjo pakeitimai neliečiami).
+// Anksčiau pateikti dalyvių atsakymai lieka tokie, kokie buvo.
+function migrateRelationshipOptions() {
+  const OLD = ['Stiprus teigiamas', 'Silpnas teigiamas', 'Ryšio nėra', 'Neigiamas'];
+  const NEW = [['Teigiamas', 'Positive', 1], ['Neigiamas', 'Negative', 0], ['Ryšio nėra', 'No relationship', 0]];
+  tx(() => {
+    for (const { id } of db.prepare("SELECT id FROM questions WHERE id IN ('E3-04A','E3-04B')").all()) {
+      const cur = db.prepare('SELECT option_text FROM question_options WHERE question_id=? ORDER BY position,id').all(id).map(o => o.option_text);
+      if (cur.join('|') !== OLD.join('|')) continue;
+      db.prepare('DELETE FROM question_options WHERE question_id=?').run(id);
+      const io = db.prepare('INSERT INTO question_options(question_id,option_text,is_correct,position,option_text_en) VALUES(?,?,?,?,?)');
+      NEW.forEach(([lt, en, ok], i) => io.run(id, lt, ok, i, en));
+    }
+  });
+}
+migrateRelationshipOptions();
+
 export function questionToObject(row, includeCorrect = true) {
   const options = db.prepare('SELECT option_text,option_text_en,is_correct FROM question_options WHERE question_id=? ORDER BY position,id').all(row.id);
   const hyps = db.prepare('SELECT hypothesis_code FROM question_hypotheses WHERE question_id=? ORDER BY CAST(substr(hypothesis_code,2) AS INTEGER),hypothesis_code').all(row.id).map(x=>x.hypothesis_code);

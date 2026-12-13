@@ -92,9 +92,11 @@ Kiekvienas dalyvis priskiriamas vienam aktyviam eksperimentui ir A arba B grupei
 
 Dalyvis atsako į visus eksperimento klausimus, o tada vieną kartą įvertina matytas diagramas ir užduotis (skalė 1–5; prie kiekvieno klausimo galima pažymėti „Negaliu atsakyti“ – tada vertinimas nebūtinas ir išsaugomas kaip `null`). Vertinimo klausimus (tekstą LT/EN, skalės galų paaiškinimus, trumpą pavadinimą analizei) galima keisti, pridėti ir šalinti tyrėjo portalo skiltyje **„Nustatymai → Subjektyvūs vertinimai“**. Vertinimai saugomi sesijos lauke `ratings_json`, CSV eksporte – stulpeliuose `rating_<raktas>`. Rezultatų analizėje teisingumas ir laikas tikrinami kiekvienam atsakymui, o vertinimai – kiekvienam dalyviui. Ankstesnių sesijų (kai vertinta po kiekvienos užduoties) vertinimu laikomas dalyvio vidurkis. CSV stulpelis `rating_<raktas>_cannot_answer` = 1 reiškia, kad dalyvis pažymėjo „Negaliu atsakyti“; analizėje toks vertinimas praleidžiamas, bet kiti dalyvio rodikliai įtraukiami.
 
-## Mygtukas „Pasiduodu“
+## Atsakymo variantas „Negaliu atsakyti“
 
-Užduočių lange šalia „Toliau“ yra mygtukas „Pasiduodu“ (jo tekstas ir užvedus pelę rodomas paaiškinimas redaguojami skiltyje **„Nustatymai → Pasidavimas“**). Jį paspaudus iki tol pateikti atsakymai lieka išsaugoti, sesijoje pažymima `gave_up = 1`, klausimas, kuriame pasiduota (`gave_up_question_id`), jame praleistas laikas ir pažymėtas, bet nepateiktas atsakymas, o dalyvis pereina prie vertinimų. CSV eksporte tam skirti stulpeliai `questions_total`, `questions_answered`, `gave_up`, `gave_up_question_id`, `gave_up_elapsed_seconds`, `gave_up_answer` (pasidavusio dalyvio sesija eksportuojama net jei jis neatsakė nė į vieną klausimą). Statistinėje analizėje pasidavusių dalyvių sesijos neįtraukiamos, nes jose atsakyta ne į visus klausimus.
+Prie kiekvieno užduoties klausimo yra papildomas variantas „Negaliu atsakyti“ (skaitiniame klausime – žymimasis langelis po įvedimo lauku). Pažymėjus jį, atsakymas išsaugomas kaip `Negaliu atsakyti` ir laikomas neteisingu, o CSV eksporte stulpelis `cannot_answer` = 1. Atlikimo laikas (`elapsed_seconds`) saugomas sekundėmis su dviem skaičiais po kablelio.
+
+Mygtuko „Pasiduodu“ nebėra. Anksčiau pasidavusių dalyvių duomenys lieka (`gave_up`, `gave_up_question_id`, `gave_up_elapsed_seconds`, `gave_up_answer` CSV eksporte); statistinėje analizėje tokios sesijos neįtraukiamos.
 
 Užduočių lango mastelis kompiuteryje nustatomas CSS kintamuoju `--task-zoom` faile `public/index.html` (dabar 0.82).
 
@@ -113,7 +115,7 @@ Tyrėjo portalo skiltis „Rezultatai“ (`analysis.js`, testai – `stats.js`, 
 - **H6, H7 (eksperimente)** – regresija su sąveika grupė × patirtis / įrenginys (įdėtinių modelių F testas); reikšmingos sąveikos atveju rodomi pogrupių rezultatai.
 - **H11** – regresija: grupės skirtumas įvertinus amžių, lytį, sritį, patirtį ir įrenginį (retos reikšmės, < 3 dalyviai, sujungiamos).
 - **H6–H10 (visi eksperimentai)** – dvi grupės (lytis, įrenginys) – t-testas; daugiau grupių – ANOVA ir poriniai t-testai su Holmo pataisa.
-- Sprendimas: p < 0,05; kartu rodomas skirtumo dydis. Kai duomenų per mažai – „Per mažai duomenų“.
+- **Išvestis** – tik lentelės ir grafikai, be paaiškinimų (SAS stiliumi): aprašomoji statistika (N, vidurkis, std. nuokrypis, std. paklaida, min., maks.), t testas (Pooled ir Satterthwaite) su dispersijų lygybės testu (Folded F), dažnių lentelės su χ² / Fišerio testu, ANOVA lentelė, poriniai testai su Holmo pataisa, regresijos parametrų įverčiai ir suderinamumas (R², Root MSE, F). Grafikai: histogramos su normaliojo skirstinio kreive, stačiakampės diagramos, Q-Q grafikai, regresijos diagnostika (liekanos, RStudent, svertas, Cook D). Kai reikšmės apskaičiuoti negalima, rodomas taškas („.“).
 
 ## Talpinimas internete (Railway)
 

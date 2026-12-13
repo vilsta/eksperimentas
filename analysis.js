@@ -2,7 +2,7 @@
 // A ir B grupės lyginamos t-testu, dalyvių savybės – t-testu / ANOVA, poveikio sąlygos – regresija.
 import { db, parseJSON } from './db.js';
 import { getSettings, sessionProfile, optionLabel } from './settings.js';
-import { chiSquare, fisherExact, welchTTest, anova, ols, nestedF, mean, holm } from './stats.js';
+import { chiSquare, fisherExact, welchTTest, anova, ols, nestedF, mean, holm, describe, tTestFull, anovaTable } from './stats.js';
 
 const ALPHA = 0.05;
 const GROUPS = ['A', 'B'];
@@ -66,7 +66,13 @@ function compareGroups(metric, participants) {
   return {
     key: metric.key, label: metric.label, kind: metric.kind,
     A: { mean: mA, n: shown(a).length }, B: { mean: mB, n: shown(b).length },
-    diff, p: res?.p ?? null, status: statusOf(res?.p ?? null), text: res ? differenceText(metric, diff) : ''
+    diff, p: res?.p ?? null, status: statusOf(res?.p ?? null), text: res ? differenceText(metric, diff) : '',
+    // Pilna t testo išvestis (kaip PROC TTEST); laikas testuojamas logaritmuotas.
+    desc: { A: describe(shown(a)), B: describe(shown(b)) },
+    testVar: metric.kind === 'time' ? 'ln' : 'raw',
+    testDesc: { A: describe(tested(a)), B: describe(tested(b)) },
+    ttest: tTestFull(tested(a), tested(b)),
+    values: { A: shown(a), B: shown(b) }
   };
 }
 
@@ -133,23 +139,26 @@ function participantsFor(experimentId, settings, chars) {
 }
 
 // ---------------------------------------------------------------- Palyginimai
-function contingencyP(counts) {
+// Dažnių lentelės testas: χ², o 2×2 lentelei su mažais tikėtinais dažniais – Fišerio tikslusis testas.
+function contingencyTest(counts) {
   const rows = counts.filter(r => r.some(v => v > 0));
   const cols = rows[0]?.map((_, j) => j).filter(j => rows.some(r => r[j] > 0)) || [];
   if (rows.length < 2) return null;
-  if (cols.length < 2) return 1;
+  if (cols.length < 2) return { name: 'none', value: null, df: null, p: null };
   const table = rows.map(r => cols.map(j => r[j]));
   const chi = chiSquare(table);
-  return table.length === 2 && table[0].length === 2 && chi.minExpected < 5 ? fisherExact(table) : chi.p;
+  if (table.length === 2 && table[0].length === 2 && chi.minExpected < 5) return { name: 'fisher', value: null, df: null, p: fisherExact(table) };
+  return { name: 'chi2', value: chi.chi2, df: chi.df, p: chi.p, v: chi.v };
 }
+function contingencyP(counts) { return contingencyTest(counts)?.p ?? null; }
 
 function balance(participants, chars) {
   return chars.map(c => {
     const levels = [...c.levels, ...new Set(participants.map(p => p.chars[c.key]).filter(v => v && !c.levels.includes(v)))];
     const counts = GROUPS.map(g => levels.map(l => participants.filter(p => p.group === g && p.chars[c.key] === l).length));
     const present = levels.map((l, j) => ({ level: l, A: counts[0][j], B: counts[1][j] })).filter(r => r.A + r.B > 0);
-    const p = GROUPS.every((_, i) => counts[i].some(v => v > 0)) ? contingencyP(counts) : null;
-    return { key: c.key, title: c.title, rows: present, p, status: p == null ? 'insufficient' : p < ALPHA ? 'differs' : 'similar' };
+    const test = GROUPS.every((_, i) => counts[i].some(v => v > 0)) ? contingencyTest(counts) : null, p = test?.p ?? null;
+    return { key: c.key, title: c.title, rows: present, test, p, status: p == null ? 'insufficient' : p < ALPHA ? 'differs' : 'similar' };
   });
 }
 
@@ -160,8 +169,8 @@ function questionComparison(participants, bases) {
       const correct = list.filter(p => p.correctByBase[b.base]).length;
       return { n: list.length, correct, pct: list.length ? (100 * correct) / list.length : null };
     });
-    const p = stats.every(s => s.n > 0) ? contingencyP(stats.map(s => [s.correct, s.n - s.correct])) : null;
-    return { nr: b.nr, text: b.text, level: b.level, A: stats[0], B: stats[1], p, status: statusOf(p) };
+    const test = stats.every(s => s.n > 0) ? contingencyTest(stats.map(s => [s.correct, s.n - s.correct])) : null, p = test?.p ?? null;
+    return { nr: b.nr, text: b.text, level: b.level, A: stats[0], B: stats[1], test, p, status: statusOf(p) };
   });
 }
 
@@ -203,7 +212,7 @@ function moderation(participants, metrics, char) {
       const [a, b] = GROUPS.map(g => sub.filter(p => p.group === g).map(m.value).filter(v => v != null));
       return { level: l, A: { mean: mean(a), n: a.length }, B: { mean: mean(b), n: b.length } };
     });
-    return { ...base, p: test.p, status: statusOf(test.p), subgroups };
+    return { ...base, p: test.p, f: test.f, df1: test.df1, df2: test.df2, n: rows.length, status: statusOf(test.p), subgroups };
   });
 }
 
@@ -214,20 +223,32 @@ function adjusted(participants, metrics, chars, raw) {
     const rawCmp = raw.find(r => r.key === m.key);
     const result = { key: m.key, label: m.label, kind: m.kind, rawDiff: rawCmp?.diff ?? null, diff: null, p: null, status: 'insufficient' };
     if (GROUPS.some(g => !rows.some(p => p.group === g))) return result;
-    const group = rows.map(p => (p.group === 'A' ? 1 : 0)), columns = [group];
+    const group = rows.map(p => (p.group === 'A' ? 1 : 0)), columns = [group], names = ['Konstanta', 'Grupė A'];
     for (const c of chars) {
       // Retos reikšmės (mažiau nei 3 dalyviai) sujungiamos, kad modelį būtų galima įvertinti.
       const original = rows.map(p => p.chars[c.key] ?? 'Nenurodyta');
       const counts = original.reduce((o, v) => ({ ...o, [v]: (o[v] || 0) + 1 }), {});
       const values = original.map(v => (counts[v] >= 3 ? v : 'Kita'));
       const levels = [...new Set([...c.levels, 'Nenurodyta', 'Kita'])].filter(l => values.includes(l));
-      if (levels.length >= 2) columns.push(...categoryColumns(values, levels));
+      if (levels.length >= 2) {
+        columns.push(...categoryColumns(values, levels));
+        levels.filter(l => values.includes(l)).slice(1).forEach(l => names.push(`${c.title}: ${l}`));
+      }
     }
     const model = fit(rows, columns, rows.map(m.test));
     if (!model || model.df < 2 || model.p[1] == null) return result;
     const b = model.beta[1];
+    // Parametrų įverčiai, modelio suderinamumas ir liekanų diagnostika (kaip PROC REG).
+    const params = names.map((name, i) => ({ name, df: 1, estimate: model.beta[i], se: model.se[i], t: model.se[i] > 0 ? model.beta[i] / model.se[i] : null, p: model.p[i] }));
+    const diag = model.resid.map((e, i) => {
+      const h = model.hat[i], s2 = model.df > 1 ? (model.rss - e * e / Math.max(1e-12, 1 - h)) / (model.df - 1) : null;
+      return { fitted: model.fitted[i], resid: e, hat: h, y: model.fitted[i] + e,
+        rstudent: s2 > 0 && h < 1 ? e / Math.sqrt(s2 * (1 - h)) : null,
+        cooks: model.mse > 0 && h < 1 ? (e * e / (model.k * model.mse)) * h / (1 - h) ** 2 : null };
+    });
+    const fitStats = { n: model.n, nparm: model.k, df: model.df, mse: model.mse, rmse: model.rmse, r2: model.r2, adjR2: model.adjR2, f: model.modelF, fp: model.modelP, dependent: m.kind === 'time' ? 'ln' : 'raw' };
     // Laikui (logaritmuotam) skirtumas pateikiamas procentais.
-    return { ...result, diff: m.kind === 'time' ? (Math.exp(b) - 1) * 100 : b, p: model.p[1], status: statusOf(model.p[1]) };
+    return { ...result, diff: m.kind === 'time' ? (Math.exp(b) - 1) * 100 : b, p: model.p[1], status: statusOf(model.p[1]), params, fit: fitStats, diag };
   });
 }
 
@@ -275,19 +296,19 @@ export function analyzeOverall() {
       metrics: metrics.map(m => {
         const groups = names.map(l => participants.filter(p => p.chars[c.key] === l));
         const shown = groups.map(g => g.map(m.value).filter(v => v != null)), tested = groups.map(g => g.map(m.test).filter(v => v != null));
-        const out = { key: m.key, label: m.label, kind: m.kind, groups: names.map((l, i) => ({ level: l, mean: mean(shown[i]), n: shown[i].length })), p: null, status: 'insufficient', pairs: [] };
+        const out = { key: m.key, label: m.label, kind: m.kind, groups: names.map((l, i) => ({ level: l, mean: mean(shown[i]), n: shown[i].length, desc: describe(shown[i]) })),
+          testVar: m.kind === 'time' ? 'ln' : 'raw', values: shown, p: null, status: 'insufficient', pairs: [], allPairs: [] };
         if (names.length < 2 || tested.some(t => t.length < 2)) return out;
-        if (names.length === 2) { const r = welchTTest(tested[0], tested[1]); return { ...out, p: r?.p ?? null, status: statusOf(r?.p ?? null) }; }
+        if (names.length === 2) { const r = welchTTest(tested[0], tested[1]); return { ...out, ttest: tTestFull(tested[0], tested[1]), p: r?.p ?? null, status: statusOf(r?.p ?? null) }; }
         const r = anova(tested);
         if (!r) return out;
-        const result = { ...out, p: r.p, status: statusOf(r.p) };
-        if (r.p < ALPHA) {
-          // Papildomas testas: poriniai t-testai su Holmo pataisa.
-          const pairs = [];
-          for (let i = 0; i < names.length; i++) for (let j = i + 1; j < names.length; j++) pairs.push({ a: names[i], b: names[j], p: welchTTest(tested[i], tested[j])?.p ?? 1 });
-          holm(pairs.map(x => x.p)).forEach((p, k) => { pairs[k].p = p; });
-          result.pairs = pairs.filter(x => x.p < ALPHA);
-        }
+        const result = { ...out, anova: anovaTable(tested), p: r.p, status: statusOf(r.p) };
+        // Poriniai t testai su Holmo pataisa.
+        const pairs = [];
+        for (let i = 0; i < names.length; i++) for (let j = i + 1; j < names.length; j++) { const t = welchTTest(tested[i], tested[j]); pairs.push({ a: names[i], b: names[j], diff: t?.diff ?? null, t: t?.t ?? null, df: t?.df ?? null, raw: t?.p ?? 1, p: t?.p ?? 1 }); }
+        holm(pairs.map(x => x.raw)).forEach((p, k) => { pairs[k].p = p; });
+        result.allPairs = pairs;
+        if (r.p < ALPHA) result.pairs = pairs.filter(x => x.p < ALPHA);
         return result;
       })
     };

@@ -33,6 +33,12 @@
     .dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.dash-card{border:1px solid #e6eaf2;border-radius:11px;padding:14px 16px;background:#fcfdff;display:flex;flex-direction:column;gap:8px}.dash-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.dash-card-head h3{margin:0;font-size:14px;color:#2f3a52}.dash-card-foot{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#4b566b;margin-top:2px;line-height:1.4}
     .dash-bar{display:grid;grid-template-columns:16px 1fr auto;gap:8px;align-items:center;font-size:13px}.dash-bar-label{font-weight:800;color:#536079}.dash-track{height:12px;border-radius:99px;background:#edf0f5;overflow:hidden}.dash-track span{display:block;height:100%;border-radius:99px}.dash-bar-value{font-weight:700;color:#1f2633;font-variant-numeric:tabular-nums;white-space:nowrap}
     .dash-badge{display:inline-block;border-radius:99px;padding:3px 9px;font-size:11px;font-weight:750;white-space:nowrap}.dash-badge.good{background:#e7f6ea;color:#2f8a3c}.dash-badge.neutral{background:#eef0f4;color:#6b7486}.dash-badge.warn{background:#fff4e2;color:#b26a0b}.dash-badge.bad{background:#fdecec;color:#c0444b}.dash-p{font-size:11px;color:#7b879b;white-space:nowrap}.nowrap{white-space:nowrap}
+    /* Rezultatai: statistinės analizės išvestis (lentelės ir grafikai sistemos stiliumi) */
+    .sas{display:grid;gap:18px}.sas-title{font-size:20px;font-weight:760;color:#1f2633;margin:0 2px}.sas-panel{background:#fff;border:1px solid #e2e7ef;border-radius:10px;box-shadow:var(--shadow);padding:22px}.sas-panel>h2{font-size:17px;margin:0 0 16px;color:#1f2633}.sas-sub{font-size:14px;font-weight:700;color:#2f3a52;margin:4px 0 12px}
+    .sas-t{border-collapse:collapse;font-size:13px;background:#fff;margin:0 0 4px;min-width:260px}.sas-t caption{text-align:left;font-size:12px;font-weight:700;color:#5d6880;padding:0 0 8px;text-transform:none}.sas-t th,.sas-t td{padding:8px 12px;border-bottom:1px solid #e8ecf3;white-space:nowrap}.sas-t thead th{background:#fafbfe;color:#5d6880;font-size:12px;font-weight:700;text-align:left;border-top:1px solid #e8ecf3}.sas-t thead th.num{text-align:right}.sas-t th.rowh{font-weight:650;color:#2f3a52;text-align:left;white-space:normal;max-width:360px}.sas-t td.num{text-align:right;font-variant-numeric:tabular-nums;color:#1f2633}.sas-t tbody tr:hover{background:#fafbff}
+    .sas-block{display:flex;flex-wrap:wrap;gap:18px 26px;align-items:flex-start;padding:0 0 22px;margin:0 0 22px;border-bottom:1px dashed #e3e7ed}.sas-block:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}.sas-block>.sas-sub,.sas-block>.sas-fig{flex-basis:100%}.sas-flow{display:flex;flex-wrap:wrap;gap:18px 26px;align-items:flex-start}.sas-fig{margin:0}.sas-fig-title{font-weight:700;font-size:12px;color:#5d6880;margin-bottom:8px}.sas-fig-grid{display:flex;flex-wrap:wrap;gap:12px}.sas-fig-grid>svg,.sas-fitbox{border:1px solid #edf0f5;border-radius:9px;background:#fff;padding:4px}.sas-diag .sas-fig-grid{display:grid;grid-template-columns:repeat(4,minmax(0,250px))}.sas-fitbox{display:grid;place-items:center}.sas-fitbox .sas-t{min-width:0;width:100%;font-size:12px}.sas-fitbox .sas-t th,.sas-fitbox .sas-t td{padding:6px 8px}
+    .sas-svg{font-family:Inter,ui-sans-serif,-apple-system,"Segoe UI",Arial,sans-serif;font-size:10px;max-width:100%;height:auto}.sas-svg text{fill:#7b879b}.sas-axl{font-size:11px}.sas-svg text.sas-axl{fill:#5d6880}.sas-gt{font-size:12px;font-weight:700}.sas-svg text.sas-gt{fill:#2f3a52}.sas-legend{display:flex;gap:16px;font-size:12px;color:#5d6880;margin-top:6px;width:100%}.sas-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+    @media(max-width:1180px){.sas-diag .sas-fig-grid{grid-template-columns:repeat(2,minmax(0,250px))}}
     .dash-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#536079;margin-bottom:6px}.dash-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}.dash-chart{width:100%;height:auto;display:block}
     .dash-details{margin-top:12px}.dash-details summary{cursor:pointer;font-size:13px;font-weight:650;color:#4054bf}.dash-sub{margin-top:16px}.dash-sub h3{font-size:13px;margin:0 0 6px}.dash-pairs{font-size:11px;color:#2f8a3c;margin-top:4px;white-space:normal}.tab-btn.archived{opacity:.6}.dash-status-row td{background:#fafbfe;border-bottom:0;padding-top:12px}.dash-overall td.num .dash-pairs{text-align:right}.dash-overall td:first-child{min-width:150px}.dash-overall th.num,.dash-overall td.num{min-width:96px}
     .st-section{margin-bottom:18px}.st-section h2{margin:0 0 14px}.st-sub{font-size:15px;margin:22px 0 4px}.st-note{font-size:12px;color:#728098;line-height:1.5;margin:0 0 14px}
@@ -99,29 +105,139 @@ function renderQuestions(filter=''){const f=filter.toLowerCase();document.getEle
 function renderHypotheses(filter=''){const f=filter.toLowerCase();document.getElementById('hypothesis-list').innerHTML=hypotheses.filter(h=>(h.code+' '+h.h0+' '+h.h1).toLowerCase().includes(f)).map(h=>`<article class="card hyp-card"><div class="hyp-title"><span class="hyp-code">${h.code}</span><strong>Hipotezė</strong></div><div class="hyp-lines"><p><b>H0.</b> ${esc(h.h0)}</p><p><b>H1.</b> ${esc(h.h1)}</p></div><div class="tag-row"><span class="tag green">${esc(h.dep)}</span><span class="tag blue">${esc(h.ind)}</span></div><div class="recommendation-box"><b>Rekomendacija:</b> ${esc(h.rec||'—')}</div><div class="card-actions"><button class="small-btn blue" onclick="openHypothesisModal('${h.code}')">Redaguoti</button><button class="small-btn" onclick="showHistory('${h.code}')">Versijų istorija</button></div></article>`).join('')}
 async function loadSessions(){sessions=await api('/api/admin/sessions');document.getElementById('sessions-body').innerHTML=sessions.map(s=>`<tr><td>${esc(s.participant_label)}</td><td class="left">${esc(s.experiment_title)}</td><td>${esc(s.group_label||'—')}</td><td><span class="tag ${s.status==='Užbaigta'&&!s.gave_up?'green':'orange'}">${s.status}${s.gave_up?' · pasiduota':''}</span></td><td>${fmtDate(s.started_at)}</td><td>${s.finished_at?fmtDate(s.finished_at):'—'}</td><td>${esc(s.device_type||'—')}</td><td>${esc(s.age_group||'—')}</td><td>${s.accuracy}%</td><td>${s.avg_time} s</td><td>${s.answered}</td><td><button class="eye-btn" onclick="openSession('${s.id}')">${iconEye}</button></td></tr>`).join('')||'<tr><td colspan="12">Sesijų dar nėra.</td></tr>'}
 function fmtDate(v){if(!v)return'—';const d=new Date(v);return d.toLocaleString('lt-LT',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}
-// ---- Rezultatai: švieslentė
+// ---- Rezultatai: statistinės analizės išvestis (lentelės ir diagnostiniai grafikai, SAS stiliumi)
 let anExperiments=[],anCurrent=null;
-const C_A='#4054bf',C_B='#e08e1b';
-function fnum(v,d=1){return v==null||!Number.isFinite(v)?'—':v.toLocaleString('lt-LT',{minimumFractionDigits:d,maximumFractionDigits:d})}
-function fp(p){return p==null?'':p<0.001?'p < 0,001':'p = '+fnum(p,3)}
-function signed(v,d=1){return v==null||!Number.isFinite(v)?'—':(v>0?'+':v<0?'−':'')+fnum(Math.abs(v),d)}
-const BADGES={significant:['good','Reikšmingas skirtumas'],ns:['neutral','Skirtumas nereikšmingas'],insufficient:['warn','Per mažai duomenų'],similar:['good','Panašios'],differs:['bad','Skiriasi']};
-function badge(status,custom){const [cls,text]=BADGES[status]||BADGES.insufficient;return `<span class="dash-badge ${cls}">${esc(custom?.[status]||text)}</span>`}
-function unitValue(kind,v,max){if(v==null)return '—';if(kind==='time')return fnum(v)+' s';if(kind==='rating')return fnum(v)+' / 5';return fnum(v)+(max?` iš ${max}`:'')}
-function barRow(label,color,v,scale,text){return `<div class="dash-bar"><span class="dash-bar-label">${label}</span><div class="dash-track"><span style="width:${v==null?0:Math.max(2,Math.min(100,v/scale*100))}%;background:${color}"></span></div><span class="dash-bar-value">${text}</span></div>`}
-function metricCard(m,max){
-  const scale=m.kind==='time'?Math.max(m.A.mean||0,m.B.mean||0)*1.2||1:m.kind==='rating'?5:(max||Math.max(m.A.mean||0,m.B.mean||0,1));
-  return `<div class="dash-card"><div class="dash-card-head"><h3>${esc(m.label)}</h3>${badge(m.status)}</div>
-    ${barRow('A',C_A,m.A.mean,scale,unitValue(m.kind,m.A.mean,max))}${barRow('B',C_B,m.B.mean,scale,unitValue(m.kind,m.B.mean,max))}
-    <div class="dash-card-foot"><span>${esc(m.text||'')}</span><span class="dash-p">${fp(m.p)}</span></div></div>`;
+const C_A='#2B3794',C_B='#EDC165',C_R='#B94F4F',C_G='#47A596',C_LINE='#B94F4F';
+const SAS_GROUPS=[['A',C_A],['B',C_B]];
+function nf(v,d=4){return v==null||!Number.isFinite(v)?'.':v.toLocaleString('lt-LT',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:false})}
+function pf(p){return p==null||!Number.isFinite(p)?'.':p<0.0001?'<,0001':nf(p,4)}
+function nint(v){return v==null||!Number.isFinite(v)?'.':String(Math.round(v))}
+function ndf(v){return v==null||!Number.isFinite(v)?'.':Math.abs(v-Math.round(v))<1e-9?String(Math.round(v)):nf(v,3)}
+const SAS_VAR={time:'Laikas, s',ln:'ln(Laikas)'};
+function proc(title){return `<div class="sas-proc">${esc(title)}</div>`}
+function section(title,body){return `<section class="sas-panel"><h2>${esc(title)}</h2>${body}</section>`}
+function sasTable(caption,head,rows,opts={}){
+  const th=head.map((h,i)=>`<th class="${i&&!opts.leftCols?.includes(i)?'num':''}">${h}</th>`).join('');
+  const tr=rows.map(r=>`<tr>${r.map((c,i)=>i===0||opts.leftCols?.includes(i)?`<th class="rowh">${c}</th>`:`<td class="num">${c}</td>`).join('')}</tr>`).join('');
+  return `<table class="sas-t">${caption?`<caption>${caption}</caption>`:''}<thead><tr>${th}</tr></thead><tbody>${tr}</tbody></table>`;
 }
-function panel(title,body,sub=''){return `<div class="panel dash-panel"><div class="dash-panel-head"><h2>${title}</h2>${sub?`<span class="muted">${sub}</span>`:''}</div>${body}</div>`}
-function questionChart(qs){
-  const w=760,h=230,pl=34,pb=26,pt=16,cw=(w-pl-8)/Math.max(qs.length,1),bw=Math.min(22,cw/2-4),y=v=>pt+(h-pt-pb)*(1-v/100);
-  const grid=[0,25,50,75,100].map(v=>`<line x1="${pl}" x2="${w-4}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid,#e8ecf3)"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end" font-size="10" fill="#7b879b">${v}</text>`).join('');
-  const bars=qs.map((q,i)=>{const cx=pl+cw*i+cw/2;const bar=(v,x,c)=>v==null?'':`<rect x="${x}" y="${y(v)}" width="${bw}" height="${Math.max(0,y(0)-y(v))}" rx="2" fill="${c}"><title>${q.nr}. ${esc(q.text)} — ${fnum(v,0)} %</title></rect>`;
-    return bar(q.A.pct,cx-bw-1,C_A)+bar(q.B.pct,cx+1,C_B)+`<text x="${cx}" y="${h-8}" text-anchor="middle" font-size="11" fill="#536079">${q.nr}</text>`+(q.status==='significant'?`<text x="${cx}" y="${y(Math.max(q.A.pct||0,q.B.pct||0))-5}" text-anchor="middle" font-size="14" font-weight="700" fill="#2f8a3c">*</text>`:'')}).join('');
-  return `<div class="dash-legend"><span><i style="background:${C_A}"></i>A grupė</span><span><i style="background:${C_B}"></i>B grupė</span><span><b style="color:#2f8a3c">*</b> reikšmingas skirtumas</span></div><svg class="dash-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Teisingų atsakymų procentas pagal klausimus">${grid}${bars}</svg>`;
+function kvTable(caption,rows){return `<table class="sas-t sas-kv">${caption?`<caption>${caption}</caption>`:''}<tbody>${rows.map(([k,v])=>`<tr><th class="rowh">${k}</th><td class="num">${v}</td></tr>`).join('')}</tbody></table>`}
+
+// ---- Grafikai (SVG)
+function niceTicks(min,max,n=5){if(!Number.isFinite(min)||!Number.isFinite(max))return[0,1];if(min===max){min-=1;max+=1}const span=max-min,step0=span/n,mag=10**Math.floor(Math.log10(step0)),step=[1,2,2.5,5,10].map(m=>m*mag).find(s=>s>=step0)||mag*10;const t=[];for(let v=Math.floor(min/step)*step;v<=max+step*1e-9;v+=step)t.push(+v.toFixed(10));if(t[0]>min)t.unshift(+(t[0]-step).toFixed(10));if(t[t.length-1]<max)t.push(+(t[t.length-1]+step).toFixed(10));return t}
+function tickLabel(v){const a=Math.abs(v);return a>=1000||a===0||Number.isInteger(v)?String(v).replace('.',','):v.toLocaleString('lt-LT',{maximumFractionDigits:3,useGrouping:false})}
+function frame(o){
+  // o: w,h,xDom,yDom,xTicks,yTicks,xLabel,yLabel,body(fn(sx,sy)),title,xCats
+  const w=o.w||300,h=o.h||230,ml=o.ml??48,mr=10,mt=o.title?24:10,mb=40;
+  const xt=o.xTicks||niceTicks(o.xDom[0],o.xDom[1]),yt=o.yTicks||niceTicks(o.yDom[0],o.yDom[1]);
+  const x0=o.xFixed?o.xDom[0]:xt[0],x1=o.xFixed?o.xDom[1]:xt[xt.length-1],y0=o.yFixed?o.yDom[0]:yt[0],y1=o.yFixed?o.yDom[1]:yt[yt.length-1];
+  const sx=v=>ml+(w-ml-mr)*((v-x0)/((x1-x0)||1)),sy=v=>h-mb-(h-mb-mt)*((v-y0)/((y1-y0)||1));
+  const ax=yt.filter(v=>v>=y0-1e-9&&v<=y1+1e-9).map(v=>`<line x1="${ml}" x2="${w-mr}" y1="${sy(v)}" y2="${sy(v)}" stroke="#eef1f6"/>`).join('')+`<line x1="${ml}" x2="${w-mr}" y1="${h-mb}" y2="${h-mb}" stroke="#cbd3e1"/><line x1="${ml}" x2="${ml}" y1="${mt}" y2="${h-mb}" stroke="#cbd3e1"/>`;
+  const xl=(o.xCats||xt.filter(v=>v>=x0-1e-9&&v<=x1+1e-9).map(v=>[v,tickLabel(v)])).map(([v,l])=>`<line x1="${sx(v)}" x2="${sx(v)}" y1="${h-mb}" y2="${h-mb+4}" stroke="#cbd3e1"/><text x="${sx(v)}" y="${h-mb+15}" text-anchor="middle">${esc(l)}</text>`).join('');
+  const yl=yt.filter(v=>v>=y0-1e-9&&v<=y1+1e-9).map(v=>`<line x1="${ml-4}" x2="${ml}" y1="${sy(v)}" y2="${sy(v)}" stroke="#cbd3e1"/><text x="${ml-6}" y="${sy(v)+3.5}" text-anchor="end">${tickLabel(v)}</text>`).join('');
+  const labels=`<text x="${(ml+w-mr)/2}" y="${h-6}" text-anchor="middle" class="sas-axl">${esc(o.xLabel||'')}</text><text transform="translate(12 ${(mt+h-mb)/2}) rotate(-90)" text-anchor="middle" class="sas-axl">${esc(o.yLabel||'')}</text>`;
+  const title=o.title?`<text x="${w/2}" y="15" text-anchor="middle" class="sas-gt">${esc(o.title)}</text>`:'';
+  return `<svg class="sas-svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${title}${ax}<g clip-path="none">${o.body(sx,sy,{x0,x1,y0,y1,ml,mr,mt,mb,w,h})}</g>${xl}${yl}${labels}</svg>`;
+}
+const dot=(x,y,c=C_A)=>`<circle cx="${x}" cy="${y}" r="3" fill="none" stroke="${c}" stroke-width="1.2"/>`;
+const hline=(sx,sy,d,y,c='#9aa5b8')=>`<line x1="${sx(d.x0)}" x2="${sx(d.x1)}" y1="${sy(y)}" y2="${sy(y)}" stroke="${c}"/>`;
+const vline=(sx,sy,d,x,c='#9aa5b8')=>`<line x1="${sx(x)}" x2="${sx(x)}" y1="${sy(d.y0)}" y2="${sy(d.y1)}" stroke="${c}"/>`;
+function normPdf(x,m,s){return Math.exp(-((x-m)**2)/(2*s*s))/(s*Math.sqrt(2*Math.PI))}
+function normQ(p){const a=[-39.69683028665376,220.9460984245205,-275.9285104469687,138.357751867269,-30.66479806614716,2.506628277459239],b=[-54.47609879822406,161.5858368580409,-155.6989798598866,66.80131188771972,-13.28068155288572],c=[-.007784894002430293,-.3223964580411365,-2.400758277161838,-2.549732539343734,4.374664141464968,2.938163982698783],d=[.007784695709041462,.3224671290700398,2.445134137142996,3.754408661907416];if(p<.02425){const q=Math.sqrt(-2*Math.log(p));return(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}if(p>1-.02425)return-normQ(1-p);const q=p-.5,r=q*q;return(((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1)}
+function statsOf(v){const n=v.length,m=n?v.reduce((a,b)=>a+b,0)/n:0,sd=n>1?Math.sqrt(v.reduce((a,b)=>a+(b-m)**2,0)/(n-1)):0;return{n,m,sd}}
+function quant(v,q){const s=[...v].sort((a,b)=>a-b);if(!s.length)return null;const p=(s.length-1)*q,l=Math.floor(p),h=Math.ceil(p);return s[l]+(s[h]-s[l])*(p-l)}
+function bins(values,lo,hi,k){const w=(hi-lo)/k||1,c=new Array(k).fill(0);values.forEach(v=>{c[Math.min(k-1,Math.max(0,Math.floor((v-lo)/w)))]++});return c.map((n,i)=>({a:lo+i*w,b:lo+(i+1)*w,n}))}
+function histogram(values,{title,xLabel,color=C_A,w=300,h=210,lo,hi}={}){
+  const v=values.filter(Number.isFinite);if(!v.length)return '';
+  lo=lo??Math.min(...v);hi=hi??Math.max(...v);if(lo===hi){lo-=.5;hi+=.5}
+  const k=Math.max(4,Math.min(12,Math.ceil(Math.sqrt(v.length))+1)),bs=bins(v,lo,hi,k),{m,sd}=statsOf(v),wd=(hi-lo)/k;
+  const pct=bs.map(b=>100*b.n/v.length),curve=sd>0?Array.from({length:61},(_,i)=>{const x=lo+(hi-lo)*i/60;return[x,100*wd*normPdf(x,m,sd)]}):[];
+  const ymax=Math.max(...pct,...curve.map(c=>c[1]),1);
+  return frame({w,h,title,xDom:[lo,hi],yDom:[0,ymax],xLabel,yLabel:'Procentai',xFixed:true,body:(sx,sy)=>bs.map((b,i)=>`<rect x="${sx(b.a)}" y="${sy(pct[i])}" width="${Math.max(0,sx(b.b)-sx(b.a))}" height="${sy(0)-sy(pct[i])}" fill="${color}" fill-opacity=".4" stroke="${color}" stroke-width=".8"/>`).join('')+(curve.length?`<polyline fill="none" stroke="${color}" stroke-width="1.8" points="${curve.map(([x,y])=>`${sx(x)},${sy(y)}`).join(' ')}"/>`:'')});
+}
+function boxplots(groups,{title,label,w=300,h=null,horizontal=true}={}){
+  const all=groups.flatMap(g=>g.values).filter(Number.isFinite);if(!all.length)return '';
+  const lo=Math.min(...all),hi=Math.max(...all),n=groups.length;h=h||Math.max(130,54+n*34);
+  const cats=groups.map((g,i)=>[i+1,g.name]);
+  return frame({w,h,title,ml:Math.min(140,20+Math.max(...groups.map(g=>String(g.name).length))*6.2),xDom:[lo,hi],yDom:[.4,n+.6],yFixed:true,yTicks:[],xLabel:label,yLabel:'',body:(sx,sy,d)=>groups.map((g,i)=>{const v=g.values.filter(Number.isFinite);if(!v.length)return '';const y=sy(i+1),q1=quant(v,.25),q3=quant(v,.75),md=quant(v,.5),iqr=q3-q1,lw=Math.min(...v.filter(x=>x>=q1-1.5*iqr)),uw=Math.max(...v.filter(x=>x<=q3+1.5*iqr)),{m}=statsOf(v),bh=Math.min(22,(sy(0)-sy(1))*.55),c=g.color||C_A;
+    return `<text x="${d.ml-6}" y="${y+3.5}" text-anchor="end">${esc(g.name)}</text><line x1="${sx(lw)}" x2="${sx(q1)}" y1="${y}" y2="${y}" stroke="${c}"/><line x1="${sx(q3)}" x2="${sx(uw)}" y1="${y}" y2="${y}" stroke="${c}"/><line x1="${sx(lw)}" x2="${sx(lw)}" y1="${y-bh/3}" y2="${y+bh/3}" stroke="${c}"/><line x1="${sx(uw)}" x2="${sx(uw)}" y1="${y-bh/3}" y2="${y+bh/3}" stroke="${c}"/><rect x="${sx(q1)}" y="${y-bh/2}" width="${Math.max(1,sx(q3)-sx(q1))}" height="${bh}" fill="${c}" fill-opacity=".4" stroke="${c}"/><line x1="${sx(md)}" x2="${sx(md)}" y1="${y-bh/2}" y2="${y+bh/2}" stroke="${c}" stroke-width="1.6"/><path d="M${sx(m)-4} ${y}l4 -4l4 4l-4 4z" fill="none" stroke="${c}"/>${v.filter(x=>x<lw||x>uw).map(x=>dot(sx(x),y,c)).join('')}`}).join('')});
+}
+function qqPlot(values,{title,yLabel,color=C_A,w=300,h=210}={}){
+  const v=values.filter(Number.isFinite).sort((a,b)=>a-b);if(v.length<2)return '';
+  const n=v.length,pts=v.map((y,i)=>[normQ((i+1-.375)/(n+.25)),y]),{m,sd}=statsOf(v),xs=pts.map(p=>p[0]);
+  const xd=[Math.min(...xs),Math.max(...xs)];
+  return frame({w,h,title,xDom:xd,yDom:[Math.min(v[0],m+sd*xd[0]),Math.max(v[n-1],m+sd*xd[1])],xLabel:'Kvantilis',yLabel,body:(sx,sy,d)=>`<line x1="${sx(d.x0)}" y1="${sy(m+sd*d.x0)}" x2="${sx(d.x1)}" y2="${sy(m+sd*d.x1)}" stroke="${C_LINE}" stroke-width="1.2"/>`+pts.map(([x,y])=>dot(sx(x),sy(y),color)).join('')});
+}
+function scatterPlot(pts,{title,xLabel,yLabel,ref=null,vref=null,diag=false,w=300,h=210}={}){
+  const p=pts.filter(([x,y])=>Number.isFinite(x)&&Number.isFinite(y));if(!p.length)return '';
+  const xs=p.map(a=>a[0]),ys=p.map(a=>a[1]);let yd=[Math.min(...ys,ref??Infinity),Math.max(...ys,ref??-Infinity)];
+  if(Array.isArray(ref))yd=[Math.min(...ys,...ref),Math.max(...ys,...ref)];
+  let xd=[Math.min(...xs),Math.max(...xs)];if(vref!=null)xd=[Math.min(xd[0],vref),Math.max(xd[1],vref)];
+  if(diag){const lo=Math.min(xd[0],yd[0]),hi=Math.max(xd[1],yd[1]);xd=[lo,hi];yd=[lo,hi]}
+  return frame({w,h,title,xDom:xd,yDom:yd,xLabel,yLabel,body:(sx,sy,d)=>(ref!=null?(Array.isArray(ref)?ref:[ref]).map(r=>hline(sx,sy,d,r)).join(''):'')+(vref!=null?vline(sx,sy,d,vref):'')+(diag?`<line x1="${sx(d.x0)}" y1="${sy(d.x0)}" x2="${sx(d.x1)}" y2="${sy(d.x1)}" stroke="${C_LINE}" stroke-width="1.2"/>`:'')+p.map(([x,y])=>dot(sx(x),sy(y))).join('')});
+}
+function needlePlot(vals,{title,yLabel,ref=null,w=300,h=210}={}){
+  const v=vals.map((y,i)=>[i+1,y]).filter(([,y])=>Number.isFinite(y));if(!v.length)return '';
+  return frame({w,h,title,xDom:[0,v.length+1],yDom:[0,Math.max(...v.map(a=>a[1]),ref||0)],xLabel:'Stebėjimo nr.',yLabel,body:(sx,sy,d)=>(ref!=null?hline(sx,sy,d,ref):'')+v.map(([x,y])=>`<line x1="${sx(x)}" x2="${sx(x)}" y1="${sy(0)}" y2="${sy(y)}" stroke="${C_A}" stroke-width="1.4"/>`).join('')});
+}
+function groupedBars(cats,series,{title,yLabel,xLabel,w=640,h=250,yMax=100}={}){
+  const n=cats.length,k=series.length;
+  return frame({w,h,title,xDom:[.5,n+.5],xFixed:true,yDom:[0,yMax],xCats:cats.map((c,i)=>[i+1,c]),xLabel,yLabel,body:(sx,sy)=>{const bw=Math.min(22,(sx(1)-sx(0))*.8/k);return cats.map((_,i)=>series.map((s,j)=>{const v=s.values[i];if(v==null)return '';const x=sx(i+1)-bw*k/2+j*bw;return `<rect x="${x}" y="${sy(v)}" width="${bw-1}" height="${sy(0)-sy(v)}" fill="${s.color}" rx="2"/>`}).join('')).join('')}})+`<div class="sas-legend">${series.map(s=>`<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join('')}</div>`;
+}
+function figure(title,charts,cls=''){return `<div class="sas-fig ${cls}">${title?`<div class="sas-fig-title">${esc(title)}</div>`:''}<div class="sas-fig-grid">${charts.filter(Boolean).join('')}</div></div>`}
+
+// ---- Išvesties blokai
+function ttestBlock(m,max){
+  const lnVar=m.testVar==='ln',varName=lnVar?SAS_VAR.ln:esc(m.label),D=m.testDesc,t=m.ttest;
+  const descRow=(g,s)=>[g,nint(s.n),nf(s.mean),nf(s.sd),nf(s.se),nf(s.min),nf(s.max)];
+  let out='';
+  if(lnVar)out+=sasTable(`Kintamasis: ${SAS_VAR.time}`,['Grupė','N','Vidurkis','Std. nuokr.','Std. paklaida','Minimumas','Maksimumas'],[descRow('A',m.desc.A),descRow('B',m.desc.B)]);
+  out+=sasTable(`Kintamasis: ${varName}`,['Grupė','N','Vidurkis','Std. nuokr.','Std. paklaida','Minimumas','Maksimumas'],[descRow('A',D.A),descRow('B',D.B),['Skirtumas (A−B)','',nf(t?.diff),nf(t?.sdPooled),nf(t?.pooled.se),'','']]);
+  out+=sasTable('',['Metodas','Dispersijos','DF','t reikšmė','Pr > |t|'],t?[['Pooled','Lygios',ndf(t.pooled.df),nf(t.pooled.t,2),pf(t.pooled.p)],['Satterthwaite','Nelygios',ndf(t.satterthwaite.df),nf(t.satterthwaite.t,2),pf(t.satterthwaite.p)]]:[['Pooled','Lygios','.','.','.'],['Satterthwaite','Nelygios','.','.','.']],{leftCols:[1]});
+  out+=sasTable('Dispersijų lygybė',['Metodas','Sk. DF','Vard. DF','F reikšmė','Pr > F'],[['Folded F',nint(t?.folded?.df1),nint(t?.folded?.df2),nf(t?.folded?.f,2),pf(t?.folded?.p)]]);
+  const vals=m.values,label=lnVar?SAS_VAR.time:m.label,all=[...vals.A,...vals.B];
+  const lo=all.length?Math.min(...all):0,hi=all.length?Math.max(...all):1;
+  const charts=figure(`${label} pasiskirstymas`,[histogram(vals.A,{title:'A',xLabel:label,color:C_A,lo,hi}),histogram(vals.B,{title:'B',xLabel:label,color:C_B,lo,hi}),boxplots([{name:'A',values:vals.A,color:C_A},{name:'B',values:vals.B,color:C_B}],{label}),qqPlot(vals.A,{title:'Q-Q: A',yLabel:label,color:C_A}),qqPlot(vals.B,{title:'Q-Q: B',yLabel:label,color:C_B})]);
+  return `<div class="sas-block"><div class="sas-sub">${esc(m.label)}</div>${out}${charts}</div>`;
+}
+function freqBlock(qs){
+  const rows=qs.map(q=>[String(q.nr),esc(q.text),esc(q.level),nint(q.A.n),nint(q.A.correct),nf(q.A.pct,2),nint(q.B.n),nint(q.B.correct),nf(q.B.pct,2),q.test?.name==='fisher'?'Fisher (tikslusis)':q.test?.name==='chi2'?'χ²':'.',q.test?.value!=null?nf(q.test.value):'.',q.test?.df!=null?nint(q.test.df):'.',pf(q.test?.p)]);
+  return sasTable('Teisingi atsakymai × Grupė',['Nr.','Klausimas','Sunkumas','A N','A teisinga','A %','B N','B teisinga','B %','Statistika','Reikšmė','DF','Prob.'],rows,{leftCols:[1,2,9]})
+    +figure('',[groupedBars(qs.map(q=>String(q.nr)),[{name:'A',color:C_A,values:qs.map(q=>q.A.pct)},{name:'B',color:C_B,values:qs.map(q=>q.B.pct)}],{title:'Teisingų atsakymų procentas pagal klausimą',yLabel:'Procentai',xLabel:'Klausimo nr.',w:Math.max(420,60+qs.length*56)})]);
+}
+function levelBlock(levels){
+  const rows=levels.map(l=>{const t=l.ttest;return [esc(l.label),nint(l.max),nint(l.desc.A.n),nf(l.desc.A.mean),nf(l.desc.A.sd),nint(l.desc.B.n),nf(l.desc.B.mean),nf(l.desc.B.sd),nf(t?.diff),nf(t?.satterthwaite.t,2),ndf(t?.satterthwaite.df),pf(t?.satterthwaite.p)]});
+  return sasTable('Teisingi atsakymai pagal sunkumą (Satterthwaite)',['Kintamasis','Klausimų sk.','A N','A vidurkis','A std. nuokr.','B N','B vidurkis','B std. nuokr.','Skirtumas','t reikšmė','DF','Pr > |t|'],rows);
+}
+function balanceBlock(bal){
+  return `<div class="sas-flow">${bal.map(b=>{const rows=b.rows.map(r=>[esc(r.level),nint(r.A),nint(r.B),nint(r.A+r.B)]);const tA=b.rows.reduce((s,r)=>s+r.A,0),tB=b.rows.reduce((s,r)=>s+r.B,0);rows.push(['Iš viso',nint(tA),nint(tB),nint(tA+tB)]);
+    const st=b.test?.name==='fisher'?[['Fisher (tikslusis)','.','.',pf(b.test.p)]]:[['χ²',nint(b.test?.df),nf(b.test?.value),pf(b.test?.p)],['Cramer V','',nf(b.test?.v),'']];
+    return `<div>${sasTable(`${esc(b.title)} × Grupė`,[esc(b.title),'A','B','Iš viso'],rows)}${sasTable('',['Statistika','DF','Reikšmė','Prob.'],st)}</div>`}).join('')}</div>`;
+}
+function moderationBlock(mods,main){
+  return mods.map(mo=>{
+    const tests=mo.results.map(r=>[esc(r.label),`Grupė × ${esc(mo.title)}`,nint(r.df1),nint(r.df2),nf(r.f,2),pf(r.p)]);
+    const sub=mo.results.flatMap(r=>r.subgroups.map(s=>[esc(r.label),esc(s.level),nint(s.A.n),nf(s.A.mean),nint(s.B.n),nf(s.B.mean)]));
+    return `<div class="sas-block">${sasTable(`Sąveika: Grupė × ${esc(mo.title)} (${esc(mo.hyp)})`,['Priklausomas kintamasis','Efektas','Sk. DF','Vard. DF','F reikšmė','Pr > F'],tests,{leftCols:[1]})}${sub.length?sasTable(`Vidurkiai: Grupė × ${esc(mo.title)}`,['Kintamasis',esc(mo.title),'A N','A vidurkis','B N','B vidurkis'],sub,{leftCols:[1]}):''}</div>`;
+  }).join('');
+}
+function regBlock(a){
+  if(!a.params)return `<div class="sas-block">${sasTable(`Priklausomas kintamasis: ${esc(a.label)}`,['Kintamasis','DF','Įvertis','Std. paklaida','t reikšmė','Pr > |t|'],[['.','.','.','.','.','.']])}</div>`;
+  const dep=a.fit.dependent==='ln'?SAS_VAR.ln:esc(a.label),f=a.fit,dg=a.diag;
+  const anovaT=kvTable('Modelio suderinamumas',[['Stebėjimų sk.',nint(f.n)],['Parametrų sk.',nint(f.nparm)],['Paklaidos DF',nint(f.df)],['MSE',nf(f.mse)],['Root MSE',nf(f.rmse)],['R²',nf(f.r2)],['Koreguotas R²',nf(f.adjR2)],['F reikšmė',nf(f.f,2)],['Pr > F',pf(f.fp)]]);
+  const est=sasTable('Parametrų įverčiai',['Kintamasis','DF','Įvertis','Std. paklaida','t reikšmė','Pr > |t|'],a.params.map(p=>[esc(p.name),nint(p.df),nf(p.estimate),nf(p.se),nf(p.t,2),pf(p.p)]));
+  const n=dg.length,k=f.nparm,hatRef=2*k/n,cookRef=4/n,W=250,H=200;
+  const charts=figure(`Diagnostika: ${dep}`,[
+    scatterPlot(dg.map(d=>[d.fitted,d.resid]),{xLabel:'Prognozė',yLabel:'Liekana',ref:0,w:W,h:H}),
+    scatterPlot(dg.map(d=>[d.fitted,d.rstudent]),{xLabel:'Prognozė',yLabel:'RStudent',ref:[-2,2],w:W,h:H}),
+    scatterPlot(dg.map(d=>[d.hat,d.rstudent]),{xLabel:'Svertas (hat)',yLabel:'RStudent',ref:[-2,2],vref:hatRef,w:W,h:H}),
+    qqPlot(dg.map(d=>d.resid),{yLabel:'Liekana',w:W,h:H}),
+    scatterPlot(dg.map(d=>[d.fitted,d.y]),{xLabel:'Prognozė',yLabel:dep.replace(/&[^;]+;/g,''),diag:true,w:W,h:H}),
+    needlePlot(dg.map(d=>d.cooks),{yLabel:'Cook D',ref:cookRef,w:W,h:H}),
+    histogram(dg.map(d=>d.resid),{xLabel:'Liekana',w:W,h:H}),
+    `<div class="sas-fitbox">${kvTable('',[['Stebėjimų sk.',nint(f.n)],['Parametrų sk.',nint(f.nparm)],['Paklaidos DF',nint(f.df)],['MSE',nf(f.mse)],['R²',nf(f.r2)],['Koreg. R²',nf(f.adjR2)]])}</div>`
+  ],'sas-diag');
+  return `<div class="sas-block"><div class="sas-sub">Priklausomas kintamasis: ${dep}</div>${anovaT}${est}${charts}</div>`;
 }
 async function loadResults(){
   try{
@@ -133,32 +249,40 @@ async function loadResults(){
     document.getElementById('an-body').innerHTML='<div class="loading">Skaičiuojama...</div>';
     if(anCurrent==='overall')renderOverall(await api('/api/admin/analysis-overall'));
     else if(anCurrent)renderExperiment(await api('/api/admin/analysis/'+anCurrent));
-    else document.getElementById('an-body').innerHTML='<div class="panel"><span class="muted">Nėra eksperimentų su A/B grupėmis.</span></div>';
-  }catch(e){document.getElementById('an-body').innerHTML=`<div class="panel"><span class="muted">${esc(e.message)}</span></div>`}
+    else document.getElementById('an-body').innerHTML='<div class="sas"><span class="muted">Nėra eksperimentų su A/B grupėmis.</span></div>';
+  }catch(e){document.getElementById('an-body').innerHTML=`<div class="sas"><span class="muted">${esc(e.message)}</span></div>`}
 }
 function renderExperiment(d){
-  const va=esc(d.variants.A.join(' / ')||'—'),vb=esc(d.variants.B.join(' / ')||'—'),q=d.data.questions;
-  const kpis=`<div class="dash-kpis"><div class="dash-kpi"><span>A grupė</span><b style="color:${C_A}">${d.data.A}</b><small>${va}</small></div><div class="dash-kpi"><span>B grupė</span><b style="color:${C_B}">${d.data.B}</b><small>${vb}</small></div><div class="dash-kpi"><span>Nebaigtos sesijos</span><b>${d.data.incomplete}</b><small>neįtrauktos</small></div></div>`;
-  const main=panel(`Pagrindiniai rezultatai · ${esc(d.experiment.hypothesis)}`,`<div class="dash-grid">${d.main.map(m=>metricCard(m,m.kind==='correct'?q:null)).join('')}</div>`);
-  const questions=panel('Teisingi atsakymai pagal klausimus',questionChart(d.questions)+`<details class="dash-details"><summary>Klausimų lentelė</summary><div class="an-wrap"><table class="an-table"><thead><tr><th>Nr.</th><th>Klausimas</th><th>Sunkumas</th><th class="num">A</th><th class="num">B</th><th></th></tr></thead><tbody>${d.questions.map(x=>`<tr><td>${x.nr}</td><td>${esc(x.text)}</td><td>${esc(x.level)}</td><td class="num">${fnum(x.A.pct,0)} %</td><td class="num">${fnum(x.B.pct,0)} %</td><td>${badge(x.status)} <span class="dash-p">${fp(x.p)}</span></td></tr>`).join('')}</tbody></table></div></details>`);
-  const levels=panel('Pagal klausimų sunkumą',`<div class="dash-grid">${d.levels.map(l=>metricCard(l,l.max)).join('')}</div>`);
-  const bal=panel('Grupių palyginamumas',`<div class="an-wrap"><table class="an-table"><thead><tr><th>Savybė</th><th>A grupė</th><th>B grupė</th><th></th></tr></thead><tbody>${d.balance.map(b=>`<tr><td><b>${esc(b.title)}</b></td><td>${b.rows.filter(r=>r.A).map(r=>`${esc(r.level)} <b>${r.A}</b>`).join(' · ')||'—'}</td><td>${b.rows.filter(r=>r.B).map(r=>`${esc(r.level)} <b>${r.B}</b>`).join(' · ')||'—'}</td><td class="nowrap">${badge(b.status)} <span class="dash-p">${fp(b.p)}</span></td></tr>`).join('')}</tbody></table></div>`);
-  const modHead=d.moderation.map(mo=>`<th>${esc(mo.title)} · ${esc(mo.hyp)}</th>`).join('');
-  const modRows=d.main.map((m,i)=>`<tr><td><b>${esc(m.label)}</b></td>${d.moderation.map(mo=>{const r=mo.results[i];return `<td class="nowrap">${badge(r.status,{significant:'Priklauso',ns:'Nepriklauso'})} <span class="dash-p">${fp(r.p)}</span></td>`}).join('')}</tr>`).join('');
-  const modDetails=d.moderation.flatMap(mo=>mo.results.filter(r=>r.status==='significant').map(r=>`<div class="dash-sub"><h3>${esc(r.label)} pagal ${esc(mo.title.toLowerCase())}</h3><table class="an-table"><thead><tr><th>${esc(mo.title)}</th><th class="num">A grupė</th><th class="num">B grupė</th></tr></thead><tbody>${r.subgroups.map(s=>`<tr><td>${esc(s.level)}</td><td class="num">${unitValue(r.kind,s.A.mean,r.kind==='correct'?q:null)} <small class="muted">(n = ${s.A.n})</small></td><td class="num">${unitValue(r.kind,s.B.mean,r.kind==='correct'?q:null)} <small class="muted">(n = ${s.B.n})</small></td></tr>`).join('')}</tbody></table></div>`)).join('');
-  const mod=panel('Ar diagramos pranašumas priklauso nuo patirties ar įrenginio',`<div class="an-wrap"><table class="an-table"><thead><tr><th>Rodiklis</th>${modHead}</tr></thead><tbody>${modRows}</tbody></table></div>${modDetails}`);
-  const adjUnit=(m,v)=>m.kind==='time'?signed(v)+' %':m.kind==='rating'?signed(v)+' balo':signed(v)+' klaus.';
-  const adj=panel('Ar diagramos tipo poveikis išlieka · H11',`<div class="an-wrap"><table class="an-table"><thead><tr><th>Rodiklis</th><th class="num">Skirtumas A − B</th><th class="num">Įvertinus dalyvių savybes</th><th></th></tr></thead><tbody>${d.adjusted.map(a=>`<tr><td><b>${esc(a.label)}</b></td><td class="num">${a.kind==='time'?signed(a.rawDiff)+' s':adjUnit(a,a.rawDiff)}</td><td class="num">${a.diff==null?'—':adjUnit(a,a.diff)}</td><td class="nowrap">${badge(a.status,{significant:'Poveikis patvirtintas',ns:'Poveikis nepatvirtintas'})} <span class="dash-p">${fp(a.p)}</span></td></tr>`).join('')}</tbody></table></div>`);
-  document.getElementById('an-body').innerHTML=`<div class="dash-title"><h2>${esc(d.experiment.title)}</h2></div>${kpis}${main}${questions}${levels}${bal}${mod}${adj}`;
+  const q=d.data.questions;
+  const info=sasTable('Grupių informacija',['Grupė','Diagramos tipas','N'],[['A',esc(d.variants.A.join(' / ')||'.'),nint(d.data.A)],['B',esc(d.variants.B.join(' / ')||'.'),nint(d.data.B)]],{leftCols:[1]})
+    +kvTable('Stebėjimų skaičius',[['Nuskaityta sesijų',nint(d.data.A+d.data.B+d.data.incomplete)],['Panaudota sesijų',nint(d.data.A+d.data.B)],['Nebaigtos sesijos',nint(d.data.incomplete)],['Klausimų sk.',nint(q)]]);
+  const html=`<div class="sas"><div class="sas-title">${esc(d.experiment.title)}</div>
+    ${section('Duomenys',`<div class="sas-flow">${info}</div>`)}
+    ${section(`Dviejų imčių t testas · ${d.experiment.hypothesis}`,d.main.map(m=>ttestBlock(m,m.kind==='correct'?q:null)).join(''))}
+    ${section('Teisingi atsakymai pagal klausimą',freqBlock(d.questions))}
+    ${section('Teisingi atsakymai pagal klausimų sunkumą',levelBlock(d.levels))}
+    ${section('Grupių palyginamumas: dalyvių savybės × grupė',balanceBlock(d.balance))}
+    ${section('Sąveikos analizė (H6, H7)',moderationBlock(d.moderation,d.main))}
+    ${section('Tiesinė regresija su kovariantėmis (H11)',d.adjusted.map(regBlock).join(''))}</div>`;
+  document.getElementById('an-body').innerHTML=html;
 }
 function renderOverall(d){
+  const palette=[C_A,C_B,C_G,C_R,'#6B74B8','#C9A64F','#7FBFB4','#D08A8A','#3F4A9E','#8E8E8E'];
   const blocks=d.characteristics.map(c=>{
-    const ms=c.metrics;
-    const rows=c.levels.map((l,i)=>`<tr><td><b>${esc(l)}</b> <small class="muted">(n = ${ms[0]?.groups[i]?.n??0})</small></td>${ms.map(m=>`<td class="num">${unitValue(m.kind,m.groups[i]?.mean)}</td>`).join('')}</tr>`).join('');
-    const status=`<tr class="dash-status-row"><td></td>${ms.map(m=>`<td class="num">${badge(m.status,{significant:'Reikšmingas',ns:'Nereikšmingas'})}<div class="dash-p">${fp(m.p)}</div>${m.pairs?.length?`<div class="dash-pairs">Skiriasi: ${m.pairs.map(x=>`${esc(x.a)} ir ${esc(x.b)}`).join('; ')}</div>`:''}</td>`).join('')}</tr>`;
-    return panel(`${esc(c.title)} · ${esc(c.hyp)}`,c.levels.length<2?'<span class="muted">Per mažai duomenų.</span>':`<div class="an-wrap"><table class="an-table dash-overall"><thead><tr><th></th>${ms.map(m=>`<th class="num">${esc(m.label)}</th>`).join('')}</tr></thead><tbody>${rows}${status}</tbody></table></div>`);
+    if(c.levels.length<2)return section(`${c.title} (${c.hyp})`,sasTable('',['Lygis','N'],c.levels.map(l=>[esc(l),'.'])));
+    return section(`${c.title} (${c.hyp}) · ${c.levels.length===2?'Dviejų imčių t testas':'Vienfaktorinė ANOVA'}`,c.metrics.map(m=>{
+      const lnVar=m.testVar==='ln',varName=lnVar?`${esc(m.label)}, s`:esc(m.label);
+      let out=sasTable(`Kintamasis: ${varName}`,[esc(c.title),'N','Vidurkis','Std. nuokr.','Std. paklaida','Minimumas','Maksimumas'],m.groups.map(g=>[esc(g.level),nint(g.desc.n),nf(g.desc.mean),nf(g.desc.sd),nf(g.desc.se),nf(g.desc.min),nf(g.desc.max)]));
+      const tv=lnVar?SAS_VAR.ln:esc(m.label);
+      if(m.ttest){const t=m.ttest;out+=sasTable(`Kintamasis: ${tv}`,['Metodas','Dispersijos','DF','t reikšmė','Pr > |t|'],[['Pooled','Lygios',ndf(t.pooled.df),nf(t.pooled.t,2),pf(t.pooled.p)],['Satterthwaite','Nelygios',ndf(t.satterthwaite.df),nf(t.satterthwaite.t,2),pf(t.satterthwaite.p)]],{leftCols:[1]})+sasTable('Dispersijų lygybė',['Metodas','Sk. DF','Vard. DF','F reikšmė','Pr > F'],[['Folded F',nint(t.folded?.df1),nint(t.folded?.df2),nf(t.folded?.f,2),pf(t.folded?.p)]])}
+      else if(m.anova){const a=m.anova;out+=sasTable(`Priklausomas kintamasis: ${tv}`,['Šaltinis','DF','Kvadratų suma','Vid. kvadratas','F reikšmė','Pr > F'],[['Modelis',nint(a.model.df),nf(a.model.ss),nf(a.model.ms),nf(a.f,2),pf(a.p)],['Paklaida',nint(a.error.df),nf(a.error.ss),nf(a.error.ms),'',''],['Iš viso',nint(a.total.df),nf(a.total.ss),'','','']])+kvTable('',[['R²',nf(a.r2)],['Root MSE',nf(a.rmse)]]);
+        if(m.allPairs?.length)out+=sasTable(`Poriniai t testai (Holm): ${tv}`,['Lygis 1','Lygis 2','Skirtumas','t reikšmė','DF','Pr > |t|','Holm Pr > |t|'],m.allPairs.map(x=>[esc(x.a),esc(x.b),nf(x.diff),nf(x.t,2),ndf(x.df),pf(x.raw),pf(x.p)]),{leftCols:[1]})}
+      else out+=sasTable(`Kintamasis: ${tv}`,['Testas','Prob.'],[['.','.']]);
+      const chart=figure('',[boxplots(m.groups.map((g,i)=>({name:g.level,values:m.values[i]||[],color:palette[i%palette.length]})),{title:`${m.label} pagal ${c.title.toLowerCase()}`,label:lnVar?`${m.label}, s`:m.label,w:460})]);
+      return `<div class="sas-block"><div class="sas-sub">${esc(m.label)}</div>${out}${chart}</div>`;
+    }).join(''));
   }).join('');
-  document.getElementById('an-body').innerHTML=`<div class="dash-title"><h2>Dalyvių savybių įtaka · visi eksperimentai</h2></div><div class="dash-kpis"><div class="dash-kpi"><span>Įtrauktos sesijos</span><b>${d.participants}</b><small>visi dabartiniai eksperimentai</small></div></div>${blocks}`;
+  document.getElementById('an-body').innerHTML=`<div class="sas"><div class="sas-title">Visi eksperimentai · dalyvių savybės</div>${section('Duomenys',kvTable('Stebėjimų skaičius',[['Panaudota sesijų',nint(d.participants)],['Reikšmingumo lygmuo α',nf(d.alpha,2)]]))}${blocks}</div>`;
 }
 const REQ='<span class="req" aria-hidden="true">*</span>';
 function openModal(title,body,onSave,size=''){modalRoot.innerHTML=`<div class="modal-backdrop" id="modal-backdrop"><div class="modal ${size==='large'?'large':''}"><div class="modal-head"><h2>${esc(title)}</h2><button class="modal-close" onclick="closeModal()">×</button></div>${body}<div class="modal-actions"><button class="secondary-btn" onclick="closeModal()">Atšaukti</button><button class="save-btn" id="modal-save">Išsaugoti</button></div></div></div>`;document.getElementById('modal-save').onclick=onSave}
