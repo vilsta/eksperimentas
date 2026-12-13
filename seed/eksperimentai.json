@@ -1753,19 +1753,17 @@
    "textEn": "How would you describe the relationship between flat price and price per m²?",
    "format": "Vienas pasirinkimas",
    "options": [
-    "Stiprus teigiamas",
-    "Silpnas teigiamas",
-    "Ryšio nėra",
-    "Neigiamas"
+    "Teigiamas",
+    "Neigiamas",
+    "Ryšio nėra"
    ],
    "optionsEn": [
-    "Strong positive",
-    "Weak positive",
-    "No relationship",
-    "Negative"
+    "Positive",
+    "Negative",
+    "No relationship"
    ],
    "correct": [
-    "Stiprus teigiamas"
+    "Teigiamas"
    ],
    "tolerance": null,
    "chart": "scatter",
@@ -1787,19 +1785,17 @@
    "textEn": "How would you describe the relationship between flat price and price per m²?",
    "format": "Vienas pasirinkimas",
    "options": [
-    "Stiprus teigiamas",
-    "Silpnas teigiamas",
-    "Ryšio nėra",
-    "Neigiamas"
+    "Teigiamas",
+    "Neigiamas",
+    "Ryšio nėra"
    ],
    "optionsEn": [
-    "Strong positive",
-    "Weak positive",
-    "No relationship",
-    "Negative"
+    "Positive",
+    "Negative",
+    "No relationship"
    ],
    "correct": [
-    "Stiprus teigiamas"
+    "Teigiamas"
    ],
    "tolerance": null,
    "chart": "bar",
