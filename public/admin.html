@@ -33,12 +33,12 @@
     .dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.dash-card{border:1px solid #e6eaf2;border-radius:11px;padding:14px 16px;background:#fcfdff;display:flex;flex-direction:column;gap:8px}.dash-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.dash-card-head h3{margin:0;font-size:14px;color:#2f3a52}.dash-card-foot{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#4b566b;margin-top:2px;line-height:1.4}
     .dash-bar{display:grid;grid-template-columns:16px 1fr auto;gap:8px;align-items:center;font-size:13px}.dash-bar-label{font-weight:800;color:#536079}.dash-track{height:12px;border-radius:99px;background:#edf0f5;overflow:hidden}.dash-track span{display:block;height:100%;border-radius:99px}.dash-bar-value{font-weight:700;color:#1f2633;font-variant-numeric:tabular-nums;white-space:nowrap}
     .dash-badge{display:inline-block;border-radius:99px;padding:3px 9px;font-size:11px;font-weight:750;white-space:nowrap}.dash-badge.good{background:#e7f6ea;color:#2f8a3c}.dash-badge.neutral{background:#eef0f4;color:#6b7486}.dash-badge.warn{background:#fff4e2;color:#b26a0b}.dash-badge.bad{background:#fdecec;color:#c0444b}.dash-p{font-size:11px;color:#7b879b;white-space:nowrap}.nowrap{white-space:nowrap}
-    /* Rezultatai: statistinės analizės išvestis (SAS stiliumi) */
-    .sas{background:#fff;border:1px solid #d9dee8;border-radius:8px;padding:22px 18px 30px;font-family:Arial,Helvetica,sans-serif;color:#000;overflow-x:auto}.sas-title{text-align:center;font-weight:700;font-size:16px;color:#112277;margin:2px 0 8px}.sas-proc{text-align:center;font-weight:700;font-size:14px;color:#112277;margin:30px 0 12px;padding-top:16px;border-top:1px solid #e6e9ef}.sas-sub{text-align:center;font-weight:700;font-size:13px;color:#112277;margin:6px 0 10px}
-    .sas-t{border-collapse:collapse;margin:0 auto 14px;font-size:12px;background:#fff}.sas-t caption{background:#edf2f9;border:1px solid #c1c1c1;border-bottom:0;font-weight:700;color:#112277;padding:5px 10px;font-size:12px}.sas-t th,.sas-t td{border:1px solid #c1c1c1;padding:4px 9px;white-space:nowrap}.sas-t thead th{background:#edf2f9;color:#112277;font-weight:700;text-align:left}.sas-t thead th.num{text-align:right}.sas-t th.rowh{background:#edf2f9;color:#112277;font-weight:700;text-align:left;white-space:normal;max-width:360px}.sas-t td.num{text-align:right;font-variant-numeric:tabular-nums}
-    .sas-block{margin:0 0 26px}.sas-flow{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;align-items:flex-start}.sas-fig{margin:4px auto 10px;text-align:center}.sas-fig-title{font-weight:700;font-size:13px;color:#000;margin-bottom:6px}.sas-fig-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;border:1px solid #c1c1c1;padding:8px;background:#fff;width:fit-content;max-width:100%;margin:0 auto}.sas-diag .sas-fig-grid{display:grid;grid-template-columns:repeat(4,250px)}.sas-fitbox{display:grid;place-items:center}.sas-fitbox .sas-t{margin:0}
-    .sas-svg{font-family:Arial,Helvetica,sans-serif;font-size:10px;fill:#333;max-width:100%;height:auto}.sas-svg text{fill:#333}.sas-axl{font-size:11px}.sas-gt{font-size:12px;font-weight:700}.sas-legend{display:flex;justify-content:center;gap:16px;font-size:11px;margin-top:4px;width:100%}.sas-legend i{display:inline-block;width:11px;height:11px;border:1px solid #555;margin-right:5px;vertical-align:-1px}
-    @media(max-width:1180px){.sas-diag .sas-fig-grid{grid-template-columns:repeat(2,250px)}}
+    /* Rezultatai: statistinės analizės išvestis (lentelės ir grafikai sistemos stiliumi) */
+    .sas{display:grid;gap:18px}.sas-title{font-size:20px;font-weight:760;color:#1f2633;margin:0 2px}.sas-panel{background:#fff;border:1px solid #e2e7ef;border-radius:10px;box-shadow:var(--shadow);padding:22px}.sas-panel>h2{font-size:17px;margin:0 0 16px;color:#1f2633}.sas-sub{font-size:14px;font-weight:700;color:#2f3a52;margin:4px 0 12px}
+    .sas-t{border-collapse:collapse;font-size:13px;background:#fff;margin:0 0 4px;min-width:260px}.sas-t caption{text-align:left;font-size:12px;font-weight:700;color:#5d6880;padding:0 0 8px;text-transform:none}.sas-t th,.sas-t td{padding:8px 12px;border-bottom:1px solid #e8ecf3;white-space:nowrap}.sas-t thead th{background:#fafbfe;color:#5d6880;font-size:12px;font-weight:700;text-align:left;border-top:1px solid #e8ecf3}.sas-t thead th.num{text-align:right}.sas-t th.rowh{font-weight:650;color:#2f3a52;text-align:left;white-space:normal;max-width:360px}.sas-t td.num{text-align:right;font-variant-numeric:tabular-nums;color:#1f2633}.sas-t tbody tr:hover{background:#fafbff}
+    .sas-block{display:flex;flex-wrap:wrap;gap:18px 26px;align-items:flex-start;padding:0 0 22px;margin:0 0 22px;border-bottom:1px dashed #e3e7ed}.sas-block:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}.sas-block>.sas-sub,.sas-block>.sas-fig{flex-basis:100%}.sas-flow{display:flex;flex-wrap:wrap;gap:18px 26px;align-items:flex-start}.sas-fig{margin:0}.sas-fig-title{font-weight:700;font-size:12px;color:#5d6880;margin-bottom:8px}.sas-fig-grid{display:flex;flex-wrap:wrap;gap:12px}.sas-fig-grid>svg,.sas-fitbox{border:1px solid #edf0f5;border-radius:9px;background:#fff;padding:4px}.sas-diag .sas-fig-grid{display:grid;grid-template-columns:repeat(4,minmax(0,250px))}.sas-fitbox{display:grid;place-items:center}.sas-fitbox .sas-t{min-width:0;width:100%;font-size:12px}.sas-fitbox .sas-t th,.sas-fitbox .sas-t td{padding:6px 8px}
+    .sas-svg{font-family:Inter,ui-sans-serif,-apple-system,"Segoe UI",Arial,sans-serif;font-size:10px;max-width:100%;height:auto}.sas-svg text{fill:#7b879b}.sas-axl{font-size:11px}.sas-svg text.sas-axl{fill:#5d6880}.sas-gt{font-size:12px;font-weight:700}.sas-svg text.sas-gt{fill:#2f3a52}.sas-legend{display:flex;gap:16px;font-size:12px;color:#5d6880;margin-top:6px;width:100%}.sas-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+    @media(max-width:1180px){.sas-diag .sas-fig-grid{grid-template-columns:repeat(2,minmax(0,250px))}}
     .dash-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#536079;margin-bottom:6px}.dash-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}.dash-chart{width:100%;height:auto;display:block}
     .dash-details{margin-top:12px}.dash-details summary{cursor:pointer;font-size:13px;font-weight:650;color:#4054bf}.dash-sub{margin-top:16px}.dash-sub h3{font-size:13px;margin:0 0 6px}.dash-pairs{font-size:11px;color:#2f8a3c;margin-top:4px;white-space:normal}.tab-btn.archived{opacity:.6}.dash-status-row td{background:#fafbfe;border-bottom:0;padding-top:12px}.dash-overall td.num .dash-pairs{text-align:right}.dash-overall td:first-child{min-width:150px}.dash-overall th.num,.dash-overall td.num{min-width:96px}
     .st-section{margin-bottom:18px}.st-section h2{margin:0 0 14px}.st-sub{font-size:15px;margin:22px 0 4px}.st-note{font-size:12px;color:#728098;line-height:1.5;margin:0 0 14px}
@@ -115,6 +115,7 @@ function nint(v){return v==null||!Number.isFinite(v)?'.':String(Math.round(v))}
 function ndf(v){return v==null||!Number.isFinite(v)?'.':Math.abs(v-Math.round(v))<1e-9?String(Math.round(v)):nf(v,3)}
 const SAS_VAR={time:'Laikas, s',ln:'ln(Laikas)'};
 function proc(title){return `<div class="sas-proc">${esc(title)}</div>`}
+function section(title,body){return `<section class="sas-panel"><h2>${esc(title)}</h2>${body}</section>`}
 function sasTable(caption,head,rows,opts={}){
   const th=head.map((h,i)=>`<th class="${i&&!opts.leftCols?.includes(i)?'num':''}">${h}</th>`).join('');
   const tr=rows.map(r=>`<tr>${r.map((c,i)=>i===0||opts.leftCols?.includes(i)?`<th class="rowh">${c}</th>`:`<td class="num">${c}</td>`).join('')}</tr>`).join('');
@@ -131,16 +132,16 @@ function frame(o){
   const xt=o.xTicks||niceTicks(o.xDom[0],o.xDom[1]),yt=o.yTicks||niceTicks(o.yDom[0],o.yDom[1]);
   const x0=o.xFixed?o.xDom[0]:xt[0],x1=o.xFixed?o.xDom[1]:xt[xt.length-1],y0=o.yFixed?o.yDom[0]:yt[0],y1=o.yFixed?o.yDom[1]:yt[yt.length-1];
   const sx=v=>ml+(w-ml-mr)*((v-x0)/((x1-x0)||1)),sy=v=>h-mb-(h-mb-mt)*((v-y0)/((y1-y0)||1));
-  const ax=`<rect x="${ml}" y="${mt}" width="${w-ml-mr}" height="${h-mb-mt}" fill="#fff" stroke="#777"/>`;
-  const xl=(o.xCats||xt.filter(v=>v>=x0-1e-9&&v<=x1+1e-9).map(v=>[v,tickLabel(v)])).map(([v,l])=>`<line x1="${sx(v)}" x2="${sx(v)}" y1="${h-mb}" y2="${h-mb+4}" stroke="#777"/><text x="${sx(v)}" y="${h-mb+15}" text-anchor="middle">${esc(l)}</text>`).join('');
-  const yl=yt.filter(v=>v>=y0-1e-9&&v<=y1+1e-9).map(v=>`<line x1="${ml-4}" x2="${ml}" y1="${sy(v)}" y2="${sy(v)}" stroke="#777"/><text x="${ml-6}" y="${sy(v)+3.5}" text-anchor="end">${tickLabel(v)}</text>`).join('');
+  const ax=yt.filter(v=>v>=y0-1e-9&&v<=y1+1e-9).map(v=>`<line x1="${ml}" x2="${w-mr}" y1="${sy(v)}" y2="${sy(v)}" stroke="#eef1f6"/>`).join('')+`<line x1="${ml}" x2="${w-mr}" y1="${h-mb}" y2="${h-mb}" stroke="#cbd3e1"/><line x1="${ml}" x2="${ml}" y1="${mt}" y2="${h-mb}" stroke="#cbd3e1"/>`;
+  const xl=(o.xCats||xt.filter(v=>v>=x0-1e-9&&v<=x1+1e-9).map(v=>[v,tickLabel(v)])).map(([v,l])=>`<line x1="${sx(v)}" x2="${sx(v)}" y1="${h-mb}" y2="${h-mb+4}" stroke="#cbd3e1"/><text x="${sx(v)}" y="${h-mb+15}" text-anchor="middle">${esc(l)}</text>`).join('');
+  const yl=yt.filter(v=>v>=y0-1e-9&&v<=y1+1e-9).map(v=>`<line x1="${ml-4}" x2="${ml}" y1="${sy(v)}" y2="${sy(v)}" stroke="#cbd3e1"/><text x="${ml-6}" y="${sy(v)+3.5}" text-anchor="end">${tickLabel(v)}</text>`).join('');
   const labels=`<text x="${(ml+w-mr)/2}" y="${h-6}" text-anchor="middle" class="sas-axl">${esc(o.xLabel||'')}</text><text transform="translate(12 ${(mt+h-mb)/2}) rotate(-90)" text-anchor="middle" class="sas-axl">${esc(o.yLabel||'')}</text>`;
   const title=o.title?`<text x="${w/2}" y="15" text-anchor="middle" class="sas-gt">${esc(o.title)}</text>`:'';
   return `<svg class="sas-svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${title}${ax}<g clip-path="none">${o.body(sx,sy,{x0,x1,y0,y1,ml,mr,mt,mb,w,h})}</g>${xl}${yl}${labels}</svg>`;
 }
 const dot=(x,y,c=C_A)=>`<circle cx="${x}" cy="${y}" r="3" fill="none" stroke="${c}" stroke-width="1.2"/>`;
-const hline=(sx,sy,d,y,c='#777')=>`<line x1="${sx(d.x0)}" x2="${sx(d.x1)}" y1="${sy(y)}" y2="${sy(y)}" stroke="${c}"/>`;
-const vline=(sx,sy,d,x,c='#777')=>`<line x1="${sx(x)}" x2="${sx(x)}" y1="${sy(d.y0)}" y2="${sy(d.y1)}" stroke="${c}"/>`;
+const hline=(sx,sy,d,y,c='#9aa5b8')=>`<line x1="${sx(d.x0)}" x2="${sx(d.x1)}" y1="${sy(y)}" y2="${sy(y)}" stroke="${c}"/>`;
+const vline=(sx,sy,d,x,c='#9aa5b8')=>`<line x1="${sx(x)}" x2="${sx(x)}" y1="${sy(d.y0)}" y2="${sy(d.y1)}" stroke="${c}"/>`;
 function normPdf(x,m,s){return Math.exp(-((x-m)**2)/(2*s*s))/(s*Math.sqrt(2*Math.PI))}
 function normQ(p){const a=[-39.69683028665376,220.9460984245205,-275.9285104469687,138.357751867269,-30.66479806614716,2.506628277459239],b=[-54.47609879822406,161.5858368580409,-155.6989798598866,66.80131188771972,-13.28068155288572],c=[-.007784894002430293,-.3223964580411365,-2.400758277161838,-2.549732539343734,4.374664141464968,2.938163982698783],d=[.007784695709041462,.3224671290700398,2.445134137142996,3.754408661907416];if(p<.02425){const q=Math.sqrt(-2*Math.log(p));return(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}if(p>1-.02425)return-normQ(1-p);const q=p-.5,r=q*q;return(((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1)}
 function statsOf(v){const n=v.length,m=n?v.reduce((a,b)=>a+b,0)/n:0,sd=n>1?Math.sqrt(v.reduce((a,b)=>a+(b-m)**2,0)/(n-1)):0;return{n,m,sd}}
@@ -181,7 +182,7 @@ function needlePlot(vals,{title,yLabel,ref=null,w=300,h=210}={}){
 }
 function groupedBars(cats,series,{title,yLabel,xLabel,w=640,h=250,yMax=100}={}){
   const n=cats.length,k=series.length;
-  return frame({w,h,title,xDom:[.5,n+.5],xFixed:true,yDom:[0,yMax],xCats:cats.map((c,i)=>[i+1,c]),xLabel,yLabel,body:(sx,sy)=>{const bw=Math.min(22,(sx(1)-sx(0))*.8/k);return cats.map((_,i)=>series.map((s,j)=>{const v=s.values[i];if(v==null)return '';const x=sx(i+1)-bw*k/2+j*bw;return `<rect x="${x}" y="${sy(v)}" width="${bw-1}" height="${sy(0)-sy(v)}" fill="${s.color}" stroke="#555" stroke-width=".5"/>`}).join('')).join('')}})+`<div class="sas-legend">${series.map(s=>`<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join('')}</div>`;
+  return frame({w,h,title,xDom:[.5,n+.5],xFixed:true,yDom:[0,yMax],xCats:cats.map((c,i)=>[i+1,c]),xLabel,yLabel,body:(sx,sy)=>{const bw=Math.min(22,(sx(1)-sx(0))*.8/k);return cats.map((_,i)=>series.map((s,j)=>{const v=s.values[i];if(v==null)return '';const x=sx(i+1)-bw*k/2+j*bw;return `<rect x="${x}" y="${sy(v)}" width="${bw-1}" height="${sy(0)-sy(v)}" fill="${s.color}" rx="2"/>`}).join('')).join('')}})+`<div class="sas-legend">${series.map(s=>`<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join('')}</div>`;
 }
 function figure(title,charts,cls=''){return `<div class="sas-fig ${cls}">${title?`<div class="sas-fig-title">${esc(title)}</div>`:''}<div class="sas-fig-grid">${charts.filter(Boolean).join('')}</div></div>`}
 
@@ -197,7 +198,7 @@ function ttestBlock(m,max){
   const vals=m.values,label=lnVar?SAS_VAR.time:m.label,all=[...vals.A,...vals.B];
   const lo=all.length?Math.min(...all):0,hi=all.length?Math.max(...all):1;
   const charts=figure(`${label} pasiskirstymas`,[histogram(vals.A,{title:'A',xLabel:label,color:C_A,lo,hi}),histogram(vals.B,{title:'B',xLabel:label,color:C_B,lo,hi}),boxplots([{name:'A',values:vals.A,color:C_A},{name:'B',values:vals.B,color:C_B}],{label}),qqPlot(vals.A,{title:'Q-Q: A',yLabel:label,color:C_A}),qqPlot(vals.B,{title:'Q-Q: B',yLabel:label,color:C_B})]);
-  return `<div class="sas-block">${out}${charts}</div>`;
+  return `<div class="sas-block"><div class="sas-sub">${esc(m.label)}</div>${out}${charts}</div>`;
 }
 function freqBlock(qs){
   const rows=qs.map(q=>[String(q.nr),esc(q.text),esc(q.level),nint(q.A.n),nint(q.A.correct),nf(q.A.pct,2),nint(q.B.n),nint(q.B.correct),nf(q.B.pct,2),q.test?.name==='fisher'?'Fisher (tikslusis)':q.test?.name==='chi2'?'χ²':'.',q.test?.value!=null?nf(q.test.value):'.',q.test?.df!=null?nint(q.test.df):'.',pf(q.test?.p)]);
@@ -256,20 +257,20 @@ function renderExperiment(d){
   const info=sasTable('Grupių informacija',['Grupė','Diagramos tipas','N'],[['A',esc(d.variants.A.join(' / ')||'.'),nint(d.data.A)],['B',esc(d.variants.B.join(' / ')||'.'),nint(d.data.B)]],{leftCols:[1]})
     +kvTable('Stebėjimų skaičius',[['Nuskaityta sesijų',nint(d.data.A+d.data.B+d.data.incomplete)],['Panaudota sesijų',nint(d.data.A+d.data.B)],['Nebaigtos sesijos',nint(d.data.incomplete)],['Klausimų sk.',nint(q)]]);
   const html=`<div class="sas"><div class="sas-title">${esc(d.experiment.title)}</div>
-    ${proc('Duomenys')}<div class="sas-flow">${info}</div>
-    ${proc(`Dviejų imčių t testas · ${d.experiment.hypothesis}`)}${d.main.map(m=>ttestBlock(m,m.kind==='correct'?q:null)).join('')}
-    ${proc('Dažnių lentelės: teisingi atsakymai pagal klausimą')}${freqBlock(d.questions)}
-    ${proc('Teisingi atsakymai pagal klausimų sunkumą')}${levelBlock(d.levels)}
-    ${proc('Grupių palyginamumas: dalyvių savybės × grupė')}${balanceBlock(d.balance)}
-    ${proc('Sąveikos analizė (H6, H7)')}${moderationBlock(d.moderation,d.main)}
-    ${proc('Tiesinė regresija su kovariantėmis (H11)')}${d.adjusted.map(regBlock).join('')}</div>`;
+    ${section('Duomenys',`<div class="sas-flow">${info}</div>`)}
+    ${section(`Dviejų imčių t testas · ${d.experiment.hypothesis}`,d.main.map(m=>ttestBlock(m,m.kind==='correct'?q:null)).join(''))}
+    ${section('Teisingi atsakymai pagal klausimą',freqBlock(d.questions))}
+    ${section('Teisingi atsakymai pagal klausimų sunkumą',levelBlock(d.levels))}
+    ${section('Grupių palyginamumas: dalyvių savybės × grupė',balanceBlock(d.balance))}
+    ${section('Sąveikos analizė (H6, H7)',moderationBlock(d.moderation,d.main))}
+    ${section('Tiesinė regresija su kovariantėmis (H11)',d.adjusted.map(regBlock).join(''))}</div>`;
   document.getElementById('an-body').innerHTML=html;
 }
 function renderOverall(d){
   const palette=[C_A,C_B,C_G,C_R,'#6B74B8','#C9A64F','#7FBFB4','#D08A8A','#3F4A9E','#8E8E8E'];
   const blocks=d.characteristics.map(c=>{
-    if(c.levels.length<2)return `${proc(`${c.title} (${c.hyp})`)}${sasTable('',['Lygis','N'],c.levels.map(l=>[esc(l),'.']))}`;
-    return proc(`${c.title} (${c.hyp}) · ${c.levels.length===2?'Dviejų imčių t testas':'Vienfaktorinė ANOVA'}`)+c.metrics.map(m=>{
+    if(c.levels.length<2)return section(`${c.title} (${c.hyp})`,sasTable('',['Lygis','N'],c.levels.map(l=>[esc(l),'.'])));
+    return section(`${c.title} (${c.hyp}) · ${c.levels.length===2?'Dviejų imčių t testas':'Vienfaktorinė ANOVA'}`,c.metrics.map(m=>{
       const lnVar=m.testVar==='ln',varName=lnVar?`${esc(m.label)}, s`:esc(m.label);
       let out=sasTable(`Kintamasis: ${varName}`,[esc(c.title),'N','Vidurkis','Std. nuokr.','Std. paklaida','Minimumas','Maksimumas'],m.groups.map(g=>[esc(g.level),nint(g.desc.n),nf(g.desc.mean),nf(g.desc.sd),nf(g.desc.se),nf(g.desc.min),nf(g.desc.max)]));
       const tv=lnVar?SAS_VAR.ln:esc(m.label);
@@ -278,10 +279,10 @@ function renderOverall(d){
         if(m.allPairs?.length)out+=sasTable(`Poriniai t testai (Holm): ${tv}`,['Lygis 1','Lygis 2','Skirtumas','t reikšmė','DF','Pr > |t|','Holm Pr > |t|'],m.allPairs.map(x=>[esc(x.a),esc(x.b),nf(x.diff),nf(x.t,2),ndf(x.df),pf(x.raw),pf(x.p)]),{leftCols:[1]})}
       else out+=sasTable(`Kintamasis: ${tv}`,['Testas','Prob.'],[['.','.']]);
       const chart=figure('',[boxplots(m.groups.map((g,i)=>({name:g.level,values:m.values[i]||[],color:palette[i%palette.length]})),{title:`${m.label} pagal ${c.title.toLowerCase()}`,label:lnVar?`${m.label}, s`:m.label,w:460})]);
-      return `<div class="sas-block">${out}${chart}</div>`;
-    }).join('');
+      return `<div class="sas-block"><div class="sas-sub">${esc(m.label)}</div>${out}${chart}</div>`;
+    }).join(''));
   }).join('');
-  document.getElementById('an-body').innerHTML=`<div class="sas"><div class="sas-title">Visi eksperimentai · dalyvių savybės</div>${proc('Duomenys')}${kvTable('Stebėjimų skaičius',[['Panaudota sesijų',nint(d.participants)],['Reikšmingumo lygmuo α',nf(d.alpha,2)]])}${blocks}</div>`;
+  document.getElementById('an-body').innerHTML=`<div class="sas"><div class="sas-title">Visi eksperimentai · dalyvių savybės</div>${section('Duomenys',kvTable('Stebėjimų skaičius',[['Panaudota sesijų',nint(d.participants)],['Reikšmingumo lygmuo α',nf(d.alpha,2)]]))}${blocks}</div>`;
 }
 const REQ='<span class="req" aria-hidden="true">*</span>';
 function openModal(title,body,onSave,size=''){modalRoot.innerHTML=`<div class="modal-backdrop" id="modal-backdrop"><div class="modal ${size==='large'?'large':''}"><div class="modal-head"><h2>${esc(title)}</h2><button class="modal-close" onclick="closeModal()">×</button></div>${body}<div class="modal-actions"><button class="secondary-btn" onclick="closeModal()">Atšaukti</button><button class="save-btn" id="modal-save">Išsaugoti</button></div></div></div>`;document.getElementById('modal-save').onclick=onSave}
